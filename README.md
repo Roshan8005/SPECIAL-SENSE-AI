@@ -1,20 +1,40 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# SPECIAL-SENSE-AI
 
-# Run and deploy your AI Studio app
+Human-device sensory bridge and neuro-symbolic interface built with React, TypeScript, and Vite.
 
-This contains everything you need to run your app locally.
+[![Node CI](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-View your app in AI Studio: https://ai.studio/apps/680ca211-7c7d-4542-96ad-8df477d39019
+## Why This Exists
 
-## Run Locally
+Human-facing AI tools should be transparent, inspectable, and respectful of user agency. SPECIAL-SENSE-AI is the web interface companion to the Special Sense / Common-Sense-AI reasoning concept.
 
-**Prerequisites:**  Node.js
+## What Works Today
 
+**Status:** Beta / Active
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+- React + TypeScript + Vite web application (`src/`) with Firestore rules and blueprint configuration.
+- Clean production Vite build (`npm run build`) verified locally and via GitHub Actions `Node CI`.
+
+## Quick Start
+
+```bash
+git clone https://github.com/Roshan8005/SPECIAL-SENSE-AI.git
+cd SPECIAL-SENSE-AI
+npm ci
+cp .env.example .env
+npm run build
+npm run dev
+```
+
+## Tech Stack & Roadmap
+
+- **Tech Stack:** React, TypeScript, Vite, Firebase / Firestore rules
+- **Roadmap:** Connect local-first reasoning backends and add automated component tests.
+
+## Author & License
+
+Built by **Roshan Kumar Sah** (`@Roshan8005`) — Radiologist & Independent Open-Source Builder in Bengaluru, India.  
+Portfolio: [https://roshan8005.github.io](https://roshan8005.github.io) · GitHub: [https://github.com/Roshan8005](https://github.com/Roshan8005)
+
+Licensed under the [MIT License](LICENSE).
