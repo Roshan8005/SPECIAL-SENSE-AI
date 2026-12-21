@@ -28,6 +28,11 @@ import { ChatWorkspace } from './components/ChatWorkspace';
 import { ChittaStoreModal } from './components/ChittaStoreModal';
 import { SettingsModal } from './components/SettingsModal';
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 export default function App() {
   const [conversations, setConversations] = useState<Conversation[]>(() => loadConversations());
   const [activeId, setActiveId] = useState<string | null>(() => {
@@ -42,6 +47,30 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [memoriesOpen, setMemoriesOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    const onBeforeInstall = (e: Event) => {
+      e.preventDefault();
+      setInstallPrompt(e as BeforeInstallPromptEvent);
+    };
+    const onInstalled = () => setInstallPrompt(null);
+    window.addEventListener('beforeinstallprompt', onBeforeInstall);
+    window.addEventListener('appinstalled', onInstalled);
+    return () => {
+      window.removeEventListener('beforeinstallprompt', onBeforeInstall);
+      window.removeEventListener('appinstalled', onInstalled);
+    };
+  }, []);
+
+  const handleInstallApp = async () => {
+    if (!installPrompt) return;
+    await installPrompt.prompt();
+    const choice = await installPrompt.userChoice;
+    if (choice.outcome === 'accepted') {
+      setInstallPrompt(null);
+    }
+  };
 
   useEffect(() => {
     saveConversations(conversations);
@@ -123,6 +152,8 @@ export default function App() {
         onOpenMemories={() => setMemoriesOpen(true)}
         activeMemoryCount={activeMemoryCount}
         onOpenSettings={() => setSettingsOpen(true)}
+        canInstall={Boolean(installPrompt)}
+        onInstallApp={handleInstallApp}
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))}
       />

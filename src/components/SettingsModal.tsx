@@ -1,5 +1,17 @@
 import React, { useState } from 'react';
-import { CheckCircle2, Eye, EyeOff, Loader2, Shield, X, XCircle } from 'lucide-react';
+import {
+  Check,
+  CheckCircle2,
+  Copy,
+  ExternalLink,
+  Eye,
+  EyeOff,
+  Loader2,
+  RefreshCw,
+  Shield,
+  X,
+  XCircle,
+} from 'lucide-react';
 import { ProviderId, ProviderSettings, ThemeMode } from '../types/ai';
 import { ConnectionTestResult, testProviderConnection } from '../lib/aiEngine';
 
@@ -16,10 +28,37 @@ const PROVIDERS: Array<{ id: ProviderId; label: string; desc: string }> = [
   {
     id: 'openai-compatible',
     label: 'OpenAI-Compatible',
-    desc: 'OpenAI, OpenRouter, Groq, LM Studio',
+    desc: 'OpenAI, Groq, OpenRouter, LM Studio',
   },
-  { id: 'gemini', label: 'Google Gemini', desc: 'Direct Gemini API (BYOK)' },
+  { id: 'gemini', label: 'Google Gemini', desc: 'Free-tier / direct Gemini API (BYOK)' },
   { id: 'preview', label: 'UI Preview Mode', desc: 'Offline demo without an API key' },
+];
+
+const OLLAMA_COMMANDS = [
+  { label: 'Pull Llama 3.2 (3B)', cmd: 'ollama pull llama3.2:3b' },
+  { label: 'Pull Qwen 2.5 (3B)', cmd: 'ollama pull qwen2.5:3b' },
+  { label: 'Start with Browser CORS', cmd: 'OLLAMA_ORIGINS="*" ollama serve' },
+];
+
+const BYOK_PRESETS = [
+  {
+    label: 'Groq (Free tier)',
+    baseUrl: 'https://api.groq.com/openai/v1',
+    model: 'llama-3.3-70b-versatile',
+    keyUrl: 'https://console.groq.com/keys',
+  },
+  {
+    label: 'OpenRouter',
+    baseUrl: 'https://openrouter.ai/api/v1',
+    model: 'meta-llama/llama-3.3-70b-instruct:free',
+    keyUrl: 'https://openrouter.ai/keys',
+  },
+  {
+    label: 'OpenAI',
+    baseUrl: 'https://api.openai.com/v1',
+    model: 'gpt-4o-mini',
+    keyUrl: 'https://platform.openai.com/api-keys',
+  },
 ];
 
 export const SettingsModal: React.FC<SettingsModalProps> = ({
@@ -33,6 +72,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
   const [showKeys, setShowKeys] = useState(false);
   const [testing, setTesting] = useState(false);
   const [testResult, setTestResult] = useState<ConnectionTestResult | null>(null);
+  const [copiedCmd, setCopiedCmd] = useState<string | null>(null);
 
   if (!isOpen) return null;
 
@@ -55,6 +95,12 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       }
     }
     setTesting(false);
+  };
+
+  const handleCopyCmd = async (cmd: string) => {
+    await navigator.clipboard.writeText(cmd);
+    setCopiedCmd(cmd);
+    setTimeout(() => setCopiedCmd(null), 1500);
   };
 
   const handleSave = (e: React.FormEvent) => {
@@ -82,7 +128,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <h2 className="text-base font-semibold">AI Provider &amp; Local Settings</h2>
             <p className="text-xs opacity-65 flex items-center gap-1 mt-0.5">
               <Shield size={12} className="text-emerald-400" />
-              <span>API keys stay strictly in your browser&apos;s localStorage.</span>
+              <span>API keys stay strictly on your device in browser localStorage.</span>
             </p>
           </div>
           <button
@@ -129,13 +175,28 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="space-y-3">
               <div>
                 <label className="block text-xs font-medium mb-1 opacity-80">Ollama URL</label>
-                <input
-                  type="url"
-                  value={draft.ollamaUrl}
-                  onChange={(e) => setDraft({ ...draft, ollamaUrl: e.target.value })}
-                  className={inputCls}
-                  placeholder="http://localhost:11434"
-                />
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={draft.ollamaUrl}
+                    onChange={(e) => setDraft({ ...draft, ollamaUrl: e.target.value })}
+                    className={inputCls}
+                    placeholder="http://localhost:11434"
+                  />
+                  <button
+                    type="button"
+                    onClick={handleTest}
+                    disabled={testing}
+                    className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-medium border shrink-0 ${
+                      isDark
+                        ? 'border-slate-700 hover:bg-slate-800'
+                        : 'border-slate-300 hover:bg-slate-100'
+                    }`}
+                  >
+                    <RefreshCw size={13} className={testing ? 'animate-spin' : ''} />
+                    <span>Refresh Models</span>
+                  </button>
+                </div>
               </div>
               <div>
                 <label className="block text-xs font-medium mb-1 opacity-80">Model</label>
@@ -144,7 +205,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   value={draft.ollamaModel}
                   onChange={(e) => setDraft({ ...draft, ollamaModel: e.target.value })}
                   className={inputCls}
-                  placeholder="llama3.2"
+                  placeholder="llama3.2:3b"
                 />
                 {testResult?.models && testResult.models.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mt-2">
@@ -161,11 +222,81 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   </div>
                 )}
               </div>
+
+              <div
+                className={`p-3 rounded-xl border text-xs space-y-2 ${
+                  isDark ? 'bg-slate-950/70 border-slate-800' : 'bg-slate-50 border-slate-200'
+                }`}
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-semibold">Quick Local Setup Commands</span>
+                  <a
+                    href="https://ollama.com/download"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-indigo-400 hover:underline"
+                  >
+                    <span>Download Ollama</span>
+                    <ExternalLink size={11} />
+                  </a>
+                </div>
+                {OLLAMA_COMMANDS.map((item) => (
+                  <div key={item.cmd} className="flex items-center justify-between gap-2">
+                    <span className="opacity-70">{item.label}:</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyCmd(item.cmd)}
+                      className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md font-mono text-[11px] bg-slate-500/15 hover:bg-slate-500/25"
+                    >
+                      <span>{item.cmd}</span>
+                      {copiedCmd === item.cmd ? (
+                        <Check size={11} className="text-emerald-400" />
+                      ) : (
+                        <Copy size={11} />
+                      )}
+                    </button>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
 
           {draft.provider === 'openai-compatible' && (
             <div className="space-y-3">
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-medium opacity-80">Quick Presets &amp; API Keys</span>
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {BYOK_PRESETS.map((preset) => (
+                    <div key={preset.label} className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setDraft({
+                            ...draft,
+                            openaiBaseUrl: preset.baseUrl,
+                            openaiModel: preset.model,
+                          })
+                        }
+                        className="px-2.5 py-1 rounded-lg text-[11px] bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25 font-medium"
+                      >
+                        {preset.label}
+                      </button>
+                      <a
+                        href={preset.keyUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        title={`Get ${preset.label} API Key`}
+                        className="p-1 rounded-md opacity-70 hover:opacity-100 text-indigo-400"
+                      >
+                        <ExternalLink size={12} />
+                      </a>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
               <div>
                 <label className="block text-xs font-medium mb-1 opacity-80">Base URL</label>
                 <input
@@ -212,7 +343,18 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           {draft.provider === 'gemini' && (
             <div className="space-y-3">
               <div>
-                <label className="block text-xs font-medium mb-1 opacity-80">Gemini API Key</label>
+                <div className="flex items-center justify-between mb-1">
+                  <label className="text-xs font-medium opacity-80">Gemini API Key</label>
+                  <a
+                    href="https://aistudio.google.com/apikey"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-xs text-indigo-400 hover:underline"
+                  >
+                    <span>Get Gemini API Key</span>
+                    <ExternalLink size={11} />
+                  </a>
+                </div>
                 <div className="relative">
                   <input
                     type={showKeys ? 'text' : 'password'}

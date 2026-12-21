@@ -28,6 +28,8 @@ interface SidebarProps {
   onOpenMemories: () => void;
   activeMemoryCount: number;
   onOpenSettings: () => void;
+  canInstall?: boolean;
+  onInstallApp?: () => void;
   theme: ThemeMode;
   onToggleTheme: () => void;
 }
@@ -44,6 +46,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onOpenMemories,
   activeMemoryCount,
   onOpenSettings,
+  canInstall,
+  onInstallApp,
   theme,
   onToggleTheme,
 }) => {
@@ -287,6 +291,17 @@ export const Sidebar: React.FC<SidebarProps> = ({
               {isDark ? <Sun size={15} /> : <Moon size={15} />}
             </button>
           </div>
+
+          {canInstall && onInstallApp && (
+            <button
+              type="button"
+              onClick={onInstallApp}
+              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-lg text-xs font-medium bg-indigo-600/15 text-indigo-400 hover:bg-indigo-600/25 transition-colors"
+            >
+              <Download size={14} />
+              <span>Install App</span>
+            </button>
+          )}
         </div>
       </aside>
     </>

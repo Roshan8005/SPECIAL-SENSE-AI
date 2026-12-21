@@ -1,0 +1,63 @@
+name: Release Windows
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.0.0)'
+        required: false
+        default: 'v1.0.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - name: Build desktop bundle
+        shell: pwsh
+        run: |
+          $env:VITE_BASE = "./"
+          npm run build
+      - name: Package Windows Installer & Portable EXE
+        run: npx electron-builder --win --x64
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          Get-ChildItem release\*.exe | ForEach-Object {
+            $hash = (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower()
+            "$hash  $($_.Name)"
+          } | Out-File -Encoding ascii release\SHA256SUMS.txt
+          Get-Content release\SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Special Sense AI ${{ github.event.inputs.tag || github.ref_name }}
+          body: |
+            ## Special Sense AI (${{ github.event.inputs.tag || github.ref_name }})
+
+            Local-first, privacy-respecting AI workspace featuring **Standard**, **Manas**, and **Buddhi-Gate** reasoning modes plus **Chitta-Store** persistent browser/desktop memory.
+
+            ### Downloads (Windows x64)
+            - **Setup Installer (`*.exe`):** Standard Windows installer
+            - **Portable (`*.exe`):** Run directly without installation
+            - **`SHA256SUMS.txt`:** SHA-256 checksums for verification
+
+            ### Quick Start
+            1. Launch **Special Sense AI** (no login or developer setup required).
+            2. Open **Settings** to connect local **Ollama** (`http://localhost:11434`) or your own **Gemini / Groq / OpenRouter / OpenAI** API key, or try **UI Preview Mode** offline.
+          files: |
+            release/*.exe
+            release/SHA256SUMS.txt
