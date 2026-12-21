@@ -44,6 +44,7 @@
   "build": {
     "appId": "io.github.roshan8005.specialsenseai",
     "productName": "Special Sense AI",
+    "npmRebuild": false,
     "directories": {
       "output": "release"
     },
