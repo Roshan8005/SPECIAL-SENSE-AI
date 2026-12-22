@@ -1,0 +1,156 @@
+name: Release Multi-Platform
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. v1.1.0)'
+        required: false
+        default: 'v1.1.0'
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - name: Build desktop bundle
+        shell: pwsh
+        run: |
+          $env:VITE_BASE = "./"
+          npm run build
+      - name: Package Windows Installer & Portable EXE
+        run: npx electron-builder --win --x64 --publish never
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-windows
+          path: release/*.exe
+
+  build-linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - name: Build desktop bundle
+        env:
+          VITE_BASE: ./
+        run: npm run build
+      - name: Package Linux AppImage & DEB
+        run: npx electron-builder --linux --x64 --publish never
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-linux
+          path: |
+            release/*.AppImage
+            release/*.deb
+
+  build-macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci
+      - run: npm run lint
+      - name: Build desktop bundle
+        env:
+          VITE_BASE: ./
+        run: npm run build
+      - name: Package macOS DMG (Unsigned)
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+        run: npx electron-builder --mac --publish never
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-macos
+          path: release/*.dmg
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: npm run lint
+      - name: Build web bundle & sync Capacitor Android
+        env:
+          VITE_BASE: ./
+        run: |
+          npm run build
+          npx cap sync android
+      - name: Build Android APK (sideload-ready)
+        run: |
+          TAG="${{ github.event.inputs.tag || github.ref_name }}"
+          VER="${TAG#v}"
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          mkdir -p ../release
+          cp app/build/outputs/apk/debug/app-debug.apk "../release/Special-Sense-AI-${VER}-android.apk"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: dist-android
+          path: release/*.apk
+
+  publish-release:
+    needs: [build-windows, build-linux, build-macos, build-android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          path: artifacts
+          merge-multiple: true
+      - name: Generate SHA256SUMS.txt
+        run: |
+          cd artifacts
+          sha256sum * > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Special Sense AI ${{ github.event.inputs.tag || github.ref_name }}
+          body: |
+            ## Special Sense AI (${{ github.event.inputs.tag || github.ref_name }})
+
+            Local-first, privacy-respecting AI workspace featuring **Standard**, **Manas**, and **Buddhi-Gate** reasoning modes plus **Chitta-Store** persistent local memory.
+
+            ### Downloads
+            - **Web / PWA:** [https://roshan8005.github.io/SPECIAL-SENSE-AI/](https://roshan8005.github.io/SPECIAL-SENSE-AI/) (auto-updating network-first Service Worker)
+            - **Windows (x64):** `Special.Sense.AI.Setup.*.exe` (Installer) & `Special.Sense.AI.*.exe` (Portable)
+            - **Android (APK):** `Special-Sense-AI-*-android.apk` (enable *Install unknown apps* to sideload)
+            - **macOS (DMG):** `*.dmg` (unsigned/ad-hoc — right-click → **Open** on first launch)
+            - **Linux (x64):** `*.AppImage` (`chmod +x` to run) & `*.deb` (`sudo apt install ./Special-Sense-AI_*.deb`)
+            - **`SHA256SUMS.txt`:** SHA-256 checksums for all platform binaries
+
+            ### Quick Start
+            1. Launch **Special Sense AI** (no account or developer setup required).
+            2. Connect local **Ollama** (`http://localhost:11434`) or paste a free **Gemini / Groq / OpenRouter** API key (stored only on your device), or explore **Offline Demo Preview**.
+          files: |
+            artifacts/*
