@@ -143,7 +143,9 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
       : undefined;
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    if ((conversation?.messages.length ?? 0) > 0) {
+      endRef.current?.scrollIntoView({ behavior: 'smooth' });
+    }
   }, [conversation?.messages.length, isStreaming]);
 
   const isDark = theme === 'dark';
@@ -380,7 +382,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                 type="button"
                 title={m.desc}
                 onClick={() => setMode(m.id)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-medium whitespace-nowrap shrink-0 transition-colors ${
                   active
                     ? 'bg-indigo-600 text-white shadow-xs'
                     : 'opacity-75 hover:opacity-100'
@@ -393,12 +395,13 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
           })}
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={onOpenMemories}
+            aria-label={`Open Chitta-Store Memory (${activeMemoryCount} active)`}
             title="Chitta-Store Persistent Memory"
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition-colors ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap shrink-0 transition-colors ${
               isDark
                 ? 'border-slate-800 hover:bg-slate-900'
                 : 'border-slate-200 hover:bg-slate-100'
@@ -412,7 +415,9 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
           <button
             type="button"
             onClick={onOpenSettings}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border transition-colors ${
+            aria-label={`AI Provider Settings (${providerLabel})`}
+            title={`AI Provider Settings (${providerLabel})`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap shrink-0 transition-colors ${
               configured
                 ? isDark
                   ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300'
@@ -450,10 +455,10 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
       </div>
 
       {/* Message Stream */}
-      <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-6">
+      <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
         <div className="max-w-3xl mx-auto space-y-6">
           {messages.length === 0 ? (
-            <div className="py-6 sm:py-10 space-y-6">
+            <div className="pt-2 pb-6 sm:py-8 space-y-6">
               <div className="text-center space-y-2">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                   <Sparkles size={13} />
@@ -768,7 +773,11 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
             <textarea
               rows={1}
               value={input}
-              onChange={(e) => setInput(e.target.value)}
+              onChange={(e) => {
+                setInput(e.target.value);
+                e.target.style.height = 'auto';
+                e.target.style.height = `${Math.min(e.target.scrollHeight, 160)}px`;
+              }}
               onPaste={handlePaste}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) {
@@ -776,9 +785,9 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                   handleSend();
                 }
               }}
-              placeholder={`Message Special Sense AI (${mode === 'buddhi' ? 'Buddhi-Gate' : mode === 'manas' ? 'Manas' : 'Standard'})...`}
+              placeholder="Message Special Sense AI..."
               aria-label="Message input"
-              className="flex-1 bg-transparent resize-none outline-none text-sm py-2 max-h-40"
+              className="flex-1 bg-transparent resize-none outline-none text-sm py-2 max-h-40 overflow-y-auto"
             />
 
             {isStreaming ? (

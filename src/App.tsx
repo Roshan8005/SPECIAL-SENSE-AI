@@ -44,7 +44,9 @@ export default function App() {
   const [memories, setMemories] = useState<MemoryItem[]>(() => loadMemories());
   const [settings, setSettings] = useState<ProviderSettings>(() => loadSettings());
   const [theme, setTheme] = useState<ThemeMode>(() => loadTheme());
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(() =>
+    typeof window !== 'undefined' ? window.innerWidth >= 768 : true
+  );
   const [memoriesOpen, setMemoriesOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);

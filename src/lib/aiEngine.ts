@@ -267,8 +267,9 @@ async function streamPreviewResponse(params: {
       `4. **Next Step:** Click **Settings -> Test Connection** to connect local Ollama or your own API key for \`"${promptText.slice(0, 80)}"\`.`
     );
   } else {
+    const singleLineSummary = promptText.replace(/\s+/g, ' ').trim();
     sections.push(
-      `Received your message: **"${promptText.slice(0, 120)}${promptText.length > 120 ? '…' : ''}"**`,
+      `Received your message: **${singleLineSummary.slice(0, 120)}${singleLineSummary.length > 120 ? '…' : ''}**`,
       '',
       activeMemories.length > 0
         ? `Chitta-Store has **${activeMemories.length}** active local ${activeMemories.length === 1 ? 'memory' : 'memories'} ready to inject into your system prompt.`
