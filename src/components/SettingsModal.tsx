@@ -343,6 +343,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className={inputCls}
                   placeholder="gpt-4o-mini"
                 />
+                {testResult?.models && testResult.models.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-2 max-h-24 overflow-y-auto">
+                    {testResult.models.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setDraft({ ...draft, openaiModel: m })}
+                        className="px-2 py-0.5 rounded-md text-[11px] bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25"
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           )}
@@ -389,6 +403,20 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className={inputCls}
                   placeholder="gemini-2.5-flash"
                 />
+                {testResult?.models && testResult.models.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mt-2 max-h-24 overflow-y-auto">
+                    {testResult.models.map((m) => (
+                      <button
+                        key={m}
+                        type="button"
+                        onClick={() => setDraft({ ...draft, geminiModel: m })}
+                        className="px-2 py-0.5 rounded-md text-[11px] bg-indigo-500/15 text-indigo-400 hover:bg-indigo-500/25"
+                      >
+                        {m}
+                      </button>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
           )}

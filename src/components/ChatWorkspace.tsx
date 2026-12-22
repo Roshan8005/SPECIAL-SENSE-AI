@@ -35,12 +35,14 @@ import {
   streamChatResponse,
 } from '../lib/aiEngine';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { QuickConnectCard } from './QuickConnectCard';
 
 interface ChatWorkspaceProps {
   conversation: Conversation | null;
   onUpdateConversation: (conv: Conversation) => void;
   onCreateConversation: (initialMessage?: ChatMessage) => Conversation;
   settings: ProviderSettings;
+  onSaveSettings: (next: ProviderSettings) => void;
   memories: MemoryItem[];
   onOpenSettings: () => void;
   onOpenMemories: () => void;
@@ -114,6 +116,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
   onUpdateConversation,
   onCreateConversation,
   settings,
+  onSaveSettings,
   memories,
   onOpenSettings,
   onOpenMemories,
@@ -474,42 +477,14 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               </div>
 
               {!configured && (
-                <div
-                  className={`p-4 rounded-2xl border flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
-                    isDark
-                      ? 'bg-slate-900/80 border-slate-800'
-                      : 'bg-slate-50 border-slate-200'
-                  }`}
-                >
-                  <div className="space-y-1">
-                    <div className="text-sm font-semibold">No live model connected yet</div>
-                    <p className="text-xs opacity-70">
-                      Connect local Ollama (<code>localhost:11434</code>), Gemini, or an
-                      OpenAI-compatible endpoint—or send a message now in clearly labeled UI Preview
-                      Mode.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2 shrink-0">
-                    <button
-                      type="button"
-                      onClick={onOpenSettings}
-                      className="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-medium"
-                    >
-                      Connect Ollama / API Key
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleSend('Show me how Manas, Buddhi-Gate, and Chitta-Store work.')}
-                      className={`px-3 py-2 rounded-xl text-xs font-medium border ${
-                        isDark
-                          ? 'border-slate-700 hover:bg-slate-800'
-                          : 'border-slate-300 hover:bg-white'
-                      }`}
-                    >
-                      Try UI Preview Mode
-                    </button>
-                  </div>
-                </div>
+                <QuickConnectCard
+                  settings={settings}
+                  onSaveSettings={onSaveSettings}
+                  onTryPreview={() =>
+                    handleSend('Show me how Manas, Buddhi-Gate, and Chitta-Store work.')
+                  }
+                  theme={theme}
+                />
               )}
 
               <div>
@@ -811,8 +786,24 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
               </button>
             )}
           </div>
-          <div className="text-[11px] opacity-50 text-center mt-1.5">
-            All chats, Chitta-Store memories, and API keys stay locally in your browser.
+          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] mt-1.5 px-1">
+            <button
+              type="button"
+              onClick={onOpenSettings}
+              className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full font-medium transition-colors ${
+                configured
+                  ? 'bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500/25'
+                  : 'bg-amber-500/15 text-amber-400 hover:bg-amber-500/25'
+              }`}
+            >
+              <span
+                className={`w-1.5 h-1.5 rounded-full ${configured ? 'bg-emerald-400' : 'bg-amber-400'}`}
+              />
+              <span>{configured ? providerLabel : 'Demo Preview — Connect a Model'}</span>
+            </button>
+            <span className="opacity-50">
+              All chats, Chitta-Store memories &amp; API keys stay locally in your browser.
+            </span>
           </div>
         </div>
       </div>

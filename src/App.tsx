@@ -165,6 +165,7 @@ export default function App() {
         onUpdateConversation={updateConversation}
         onCreateConversation={createConversation}
         settings={settings}
+        onSaveSettings={setSettings}
         memories={memories}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenMemories={() => setMemoriesOpen(true)}
