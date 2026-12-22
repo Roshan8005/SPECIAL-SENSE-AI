@@ -3,7 +3,7 @@
 Local-first, privacy-respecting AI workspace implementing **Manas**, **Buddhi-Gate**, and **Chitta-Store**—available instantly on the web (PWA) or as a downloadable Windows desktop app.
 
 [![Open Live Web App](https://img.shields.io/badge/Live%20Web%20App-Open%20Now-4f46e5?style=for-the-badge)](https://roshan8005.github.io/SPECIAL-SENSE-AI/)
-[![Download Windows App](https://img.shields.io/badge/Windows%20App-Download%20v1.0.0-0ea5e9?style=for-the-badge)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/tag/v1.0.0)
+[![Download Windows App](https://img.shields.io/badge/Windows%20App-Download%20v1.0.1-0ea5e9?style=for-the-badge)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/tag/v1.0.1)
 
 [![Node CI](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/ci.yml)
 [![Deploy Pages](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/deploy-pages.yml)
@@ -24,7 +24,7 @@ Most AI chat apps require cloud accounts and store conversations on remote serve
 
 ## What Works Today
 
-**Status:** Active (`v1.0.0`)
+**Status:** Active (`v1.0.1`)
 
 - **Installable PWA & Windows Desktop App:** Hosted on GitHub Pages with offline app-shell caching (`sw.js`, `manifest.webmanifest`) plus NSIS installer and portable `.exe` via Electron.
 - **Modern Chat Workspace:** Collapsible sidebar, searchable chat history, rename/delete, `.md` / `.json` export, dark/light theme, streaming responses, syntax-highlighted code blocks with Copy, Regenerate, Edit & Resend, and Stop Generating.
