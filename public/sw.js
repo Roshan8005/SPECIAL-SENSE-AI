@@ -1,4 +1,4 @@
-const CACHE_NAME = 'special-sense-ai-v1.1.0';
+const CACHE_NAME = 'special-sense-ai-v2.0.0';
 const PRECACHE_URLS = ['./', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', (event) => {

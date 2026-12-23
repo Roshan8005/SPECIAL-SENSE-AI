@@ -7,9 +7,9 @@ const SETTINGS_KEY = 'special_sense_settings_v1';
 const THEME_KEY = 'special_sense_theme_v1';
 
 export const DEFAULT_SETTINGS: ProviderSettings = {
-  provider: 'preview',
+  provider: 'ollama',
   ollamaUrl: 'http://localhost:11434',
-  ollamaModel: 'llama3.2',
+  ollamaModel: 'master-tutor',
   openaiBaseUrl: 'https://api.openai.com/v1',
   openaiApiKey: '',
   openaiModel: 'gpt-4o-mini',

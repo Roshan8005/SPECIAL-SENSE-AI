@@ -1,9 +1,53 @@
-import React, { useState } from 'react';
+import React, { useEffect, useId, useState } from 'react';
 import { Check, Copy } from 'lucide-react';
+import mermaid from 'mermaid';
 
 interface MarkdownRendererProps {
   content: string;
 }
+
+let mermaidInitialized = false;
+
+const MermaidBlock: React.FC<{ code: string }> = ({ code }) => {
+  const uid = useId().replace(/:/g, '_');
+  const [svg, setSvg] = useState<string>('');
+  const [err, setErr] = useState<string>('');
+
+  useEffect(() => {
+    let active = true;
+    if (!mermaidInitialized) {
+      mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+      mermaidInitialized = true;
+    }
+    mermaid
+      .render(`mmd_${uid}`, code)
+      .then((res) => {
+        if (active) {
+          setSvg(res.svg);
+          setErr('');
+        }
+      })
+      .catch((e) => {
+        if (active) setErr(e instanceof Error ? e.message : 'Diagram render error');
+      });
+    return () => {
+      active = false;
+    };
+  }, [code, uid]);
+
+  if (err) {
+    return <CodeBlock language="mermaid" code={code} />;
+  }
+
+  return (
+    <div className="my-3 rounded-xl border border-slate-700/60 bg-slate-950/90 p-3.5 overflow-x-auto">
+      <div className="text-[11px] font-mono uppercase tracking-wider text-indigo-300 mb-2">
+        Mermaid Diagram
+      </div>
+      <div dangerouslySetInnerHTML={{ __html: svg }} />
+    </div>
+  );
+};
 
 const CodeBlock: React.FC<{ language: string; code: string }> = ({ language, code }) => {
   const [copied, setCopied] = useState(false);
@@ -79,7 +123,7 @@ function highlightCode(code: string): React.ReactNode {
 }
 
 function renderInline(text: string): React.ReactNode[] {
-  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\))/g;
+  const regex = /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\$[^$\n]+\$|\[[^\]]+\]\(https?:\/\/[^)]+\))/g;
   const nodes: React.ReactNode[] = [];
   let last = 0;
   let match: RegExpExecArray | null;
@@ -111,6 +155,16 @@ function renderInline(text: string): React.ReactNode[] {
           {token.slice(1, -1)}
         </code>
       );
+    } else if (token.startsWith('$') && token.endsWith('$')) {
+      nodes.push(
+        <span
+          key={key++}
+          className="px-1.5 py-0.5 rounded bg-indigo-500/10 text-indigo-300 font-serif italic text-[0.95em]"
+          title="Math expression"
+        >
+          {token.slice(1, -1)}
+        </span>
+      );
     } else if (token.startsWith('[')) {
       const m = token.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
       if (m) {
@@ -137,6 +191,22 @@ function renderInline(text: string): React.ReactNode[] {
   return nodes;
 }
 
+function isMarkdownTable(lines: string[]): boolean {
+  if (lines.length < 2) return false;
+  const header = lines[0].trim();
+  const sep = lines[1].trim();
+  return header.includes('|') && /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?$/.test(sep);
+}
+
+function parseTableRow(line: string): string[] {
+  return line
+    .trim()
+    .replace(/^\|/, '')
+    .replace(/\|$/, '')
+    .split('|')
+    .map((cell) => cell.trim());
+}
+
 export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) => {
   const segments: Array<{ type: 'code' | 'text'; lang?: string; value: string }> = [];
   const fenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
@@ -158,6 +228,9 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
     <div className="space-y-2.5 text-[15px] leading-relaxed break-words">
       {segments.map((seg, idx) => {
         if (seg.type === 'code') {
+          if ((seg.lang || '').toLowerCase() === 'mermaid') {
+            return <MermaidBlock key={idx} code={seg.value} />;
+          }
           return <CodeBlock key={idx} language={seg.lang ?? 'text'} code={seg.value} />;
         }
 
@@ -171,6 +244,38 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
               if (!trimmed) return null;
 
               const lines = trimmed.split('\n');
+
+              if (isMarkdownTable(lines)) {
+                const headers = parseTableRow(lines[0]);
+                const rows = lines.slice(2).map(parseTableRow);
+                return (
+                  <div key={bIdx} className="my-2 overflow-x-auto rounded-xl border border-slate-700/60">
+                    <table className="w-full text-left text-sm border-collapse">
+                      <thead className="bg-slate-800/70 text-slate-200">
+                        <tr>
+                          {headers.map((h, i) => (
+                            <th key={i} className="px-3 py-2 font-semibold border-b border-slate-700/60">
+                              {renderInline(h)}
+                            </th>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {rows.map((row, rIdx) => (
+                          <tr key={rIdx} className="border-b border-slate-800/50 last:border-0">
+                            {headers.map((_, cIdx) => (
+                              <td key={cIdx} className="px-3 py-2 align-top">
+                                {renderInline(row[cIdx] ?? '')}
+                              </td>
+                            ))}
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                );
+              }
+
               if (lines.every((l) => l.trim().startsWith('> '))) {
                 return (
                   <blockquote
@@ -239,4 +344,4 @@ export const MarkdownRenderer: React.FC<MarkdownRendererProps> = ({ content }) =
       })}
     </div>
   );
-};;
+};

@@ -5,6 +5,8 @@ __pycache__/
 *.so
 .Python
 env/
+venv/
+.venv/
 build/
 develop-eggs/
 dist/
@@ -20,6 +22,20 @@ var/
 *.egg-info/
 .installed.cfg
 *.egg
+.pytest_cache/
+
+# Models, Weights & Training Artifacts
+*.gguf
+*.bin
+*.safetensors
+*.pt
+*.pth
+*.ckpt
+training/checkpoints/
+training/outputs/
+training/*.jsonl
+!training/master_syllabus.json
+backend/data/
 
 # Node
 node_modules/

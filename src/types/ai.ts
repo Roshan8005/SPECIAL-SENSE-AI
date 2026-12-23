@@ -1,4 +1,4 @@
-export type ReasoningMode = 'standard' | 'manas' | 'buddhi';
+export type ReasoningMode = 'standard' | 'manas' | 'buddhi' | 'chitta';
 
 export type ProviderId = 'ollama' | 'openai-compatible' | 'gemini' | 'preview';
 
@@ -25,6 +25,15 @@ export interface Attachment {
   content: string;
 }
 
+export interface RoutingMeta {
+  division: string;
+  model: string;
+  localOrCloud: string;
+  k3State?: string;
+  latencyMs?: number;
+  tokensEst?: number;
+}
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
@@ -33,6 +42,7 @@ export interface ChatMessage {
   mode?: ReasoningMode;
   attachments?: Attachment[];
   providerLabel?: string;
+  routingMeta?: RoutingMeta;
   isPreview?: boolean;
   error?: string;
 }

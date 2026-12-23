@@ -1,63 +1,84 @@
-# SPECIAL-SENSE-AI
+# SPECIAL-SENSE-AI (`v2.0.0`)
 
-Local-first, privacy-respecting AI workspace implementing **Manas**, **Buddhi-Gate**, and **Chitta-Store**—available instantly as an auto-updating Web PWA or downloadable desktop & mobile apps for **Windows, Android, macOS, and Linux**.
+**Local-First Unified Neuro-Symbolic Super AI Platform** (MIT License)
 
-[![Open Live Web App](https://img.shields.io/badge/Live%20Web%20App-Open%20Now-4f46e5?style=for-the-badge)](https://roshan8005.github.io/SPECIAL-SENSE-AI/)
-[![Download Latest Release](https://img.shields.io/badge/Downloads-v1.1.0%20All%20Platforms-0ea5e9?style=for-the-badge)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest)
+`SPECIAL-SENSE-AI` v2.0.0 unifies the frontend workspace with:
+- **`roshans-digital-brain`** → `backend/` FastAPI modular monolith
+- **`Common-Sense-AI`** → `backend/reasoning/` (*Manas*, *Buddhi-Gate*, *Chitta-Store*)
+- **`TernaryCausalKernel`** → `backend/causal_kernel/` (Kleene $K_3$ three-valued paraconsistent logic + Pearl back-door causal gating)
+- **20-Division Model Registry & Intelligence Router** → `backend/registry/` & `backend/router/`
+- **Action-Risk Governance & Audit** → `backend/governance/`
+- **12-Stage / 207-Topic Master Syllabus RAG & Training Pipeline** → `backend/rag/` & `training/`
 
-[![Node CI](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/ci.yml)
-[![Deploy Pages](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/deploy-pages.yml/badge.svg)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/actions/workflows/deploy-pages.yml)
-[![Release](https://img.shields.io/github/v/release/Roshan8005/SPECIAL-SENSE-AI)](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+---
 
-## Downloads
+## Architecture (9 Core Systems & 20 Specialist Divisions)
 
-| Platform | Package / Format | Link | Install Notes |
-| --- | --- | --- | --- |
-| **Web / PWA** | Browser / Installable PWA | [Open Web App](https://roshan8005.github.io/SPECIAL-SENSE-AI/) | Works instantly; network-first Service Worker auto-updates on reload. |
-| **Windows (x64)** | NSIS Installer (`.exe`) | [Releases Latest](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest) | Run `Special.Sense.AI.Setup.*.exe` (if SmartScreen warns, click **More info → Run anyway**). |
-| **Windows (x64)** | Portable (`.exe`) | [Releases Latest](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest) | Run `Special.Sense.AI.*.exe` directly with no installation. |
-| **Android** | Sideload APK (`.apk`) | [Releases Latest](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest) | Download `Special-Sense-AI-*-android.apk` and allow **Install unknown apps** when prompted. |
-| **macOS** | Disk Image (`.dmg`) | [Releases Latest](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest) | Unsigned build: open `.dmg`, drag to Applications, then **Right-click → Open** on first launch. |
-| **Linux (x64)** | `AppImage` / `.deb` | [Releases Latest](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest) | `chmod +x *.AppImage && ./*.AppImage` or `sudo apt install ./Special-Sense-AI_*.deb`. |
-| **Checksums** | `SHA256SUMS.txt` | [Releases Latest](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest) | Verify any downloaded binary against its SHA-256 hash. |
+1. **Frontend UI (`src/`)**: React 19 + TypeScript + Vite (Web PWA / Electron / Capacitor) with Markdown tables, syntax-highlighted code blocks with Copy, inline math, offline `mermaid` diagrams, Division Auto-Router pill, Registry & Governance modal, and Master Syllabus quick menu.
+2. **API Gateway (`backend/main.py`)**: `/health`, `/api/chat`, `/api/registry`, `/api/router/select`, `/api/governance/audit`, `/api/usage`, `/api/syllabus`, `/api/rag/search`, `/api/causal/verify`, `/api/chitta`.
+3. **Manas (`backend/reasoning/manas.py`)**: Sensory & intent framing layer.
+4. **Buddhi-Gate (`backend/reasoning/buddhi_gate.py`)**: Discernment, safety priors, and uncertainty flagging.
+5. **Chitta-Store (`backend/reasoning/chitta_store.py`)**: Persistent local memory and syllabus mastery tracking.
+6. **TernaryCausalKernel (`backend/causal_kernel/`)**: Kleene $K_3$ (`1 True`, `0 False`, `⊥ Indeterminate`) + Pearl back-door identifiability to prevent causal hallucinations.
+7. **20-Division Model Registry (`backend/registry/`)**: Covers Divisions `01` (General Intelligence) through `20` (Verification & Governance). Verified local Ollama models (`master-tutor:latest`, `qwen2.5:1.5b`) are active; BYOK cloud adapters (`gemini`, `groq`, `openrouter`, `openai`, `anthropic`) remain `unconfigured` until a key is supplied.
+8. **Intelligence Router (`backend/router/`)**: Scores models by division match, modality, privacy/local preference, availability, latency, and cost, with automatic fallback to local Ollama.
+9. **Governance Engine (`backend/governance/`)**: Auto-allows read-only research, tutoring, coding drafts, and paper/testnet simulations; **hard-requires explicit human approval** for live trades, transfers, wallet signatures, withdrawals, or destructive actions.
 
-## Why This Exists
+---
 
-Most AI chat apps require cloud accounts and store conversations on remote servers. SPECIAL-SENSE-AI runs directly on your device—with local `localStorage` persistence, transparent reasoning modes, and bring-your-own-model flexibility (local Ollama or your own API key).
+## 12-Stage Master Syllabus (207 Topics · 14-Point Format)
 
-## 2-Minute Quick Start (No Coding Required)
+- **Stage 1**: Understanding the Global Internet (15 topics)
+- **Stage 2**: Understanding the Digital Technology Stack (19 topics)
+- **Stage 3**: Artificial Intelligence and Automation (20 topics)
+- **Stage 4**: Blockchain and Web3 (18 topics)
+- **Stage 5**: Digital Business Models and Monetization (20 topics)
+- **Stage 6**: Building Our First Digital Products and Businesses (20 topics)
+- **Stage 7**: Media, Content and Audience Networks (16 topics)
+- **Stage 8**: Marketplaces and Digital Platforms (15 topics)
+- **Stage 9**: Building Our Own Technology Infrastructure (18 topics)
+- **Stage 10**: Employment, Education and Entrepreneurship Network (15 topics)
+- **Stage 11**: International Business and Global Expansion (16 topics)
+- **Stage 12**: Integrating the Complete Digital Ecosystem (15 topics)
 
-1. **Launch:** Open the **[Live Web App](https://roshan8005.github.io/SPECIAL-SENSE-AI/)** or download the binary for your OS from **[Releases](https://github.com/Roshan8005/SPECIAL-SENSE-AI/releases/latest)**.
-2. **Connect a Model or Preview Offline:**
-   - **Cloud Free Tier / BYOK:** Pick **Google Gemini**, **Groq**, or **OpenRouter / OpenAI**, click **Get Free Key**, paste your key (saved only on your device), and click **Save & Connect**.
-   - **100% Local & Private (Ollama):** Install [Ollama](https://ollama.com/download), run `ollama pull llama3.2:3b`, start with `OLLAMA_ORIGINS="*" ollama serve`, and click **Save & Connect**.
-   - **No setup:** Click **Preview UI Layout (Offline Demo)** to explore the workspace offline.
+---
 
-## What Works Today
+## Quick Start (Local)
 
-**Status:** Active (`v1.1.0`)
+### One-Click Launcher (Windows PowerShell)
+```powershell
+.\start-all.ps1
+```
+Opens:
+- **Frontend UI**: `http://localhost:3000`
+- **Backend API**: `http://127.0.0.1:8080`
+- **Ollama LLM**: `http://127.0.0.1:11434`
 
-- **Auto-Updating PWA & Multi-Platform Apps:** Network-first Service Worker (`sw.js`) on GitHub Pages, Electron builds for Windows / macOS / Linux, and Capacitor Android APK.
-- **Modern Chat Workspace:** Collapsible sidebar, searchable chat history, rename/delete, `.md` / `.json` export, dark/light theme, streaming responses, syntax-highlighted code blocks with Copy, Regenerate, Edit & Resend, and Stop Generating.
-- **Special Sense AI Modes:** `Standard`, `Manas` (structured perception of text, code, and images), `Buddhi-Gate` (assumptions, risks, safety/accuracy check, grounded answer), and `Chitta-Store` (local persistent memory manager).
-- **Productivity:** File & image attachments, starter templates, and optional Web Speech API voice input.
+### Manual Startup
+```powershell
+# 1. Start Ollama with CORS enabled
+$env:OLLAMA_ORIGINS="*"; ollama serve
 
-## Local Development
+# 2. Start FastAPI backend
+python -m uvicorn backend.main:app --host 127.0.0.1 --port 8080
 
-```bash
-git clone https://github.com/Roshan8005/SPECIAL-SENSE-AI.git
-cd SPECIAL-SENSE-AI
-npm ci
-npm test
-npm run lint
-npm run build
+# 3. Start Vite frontend
 npm run dev
 ```
 
-## Author & License
+### Optional: BYOK Cloud APIs & Colab T4 QLoRA Training
+- **BYOK Cloud APIs**: Configure your Gemini, Groq, OpenRouter, OpenAI, or Anthropic key in **Settings** inside the app (keys stay local; cloud calls automatically fall back to local Ollama if unconfigured or offline).
+- **Cloud Fine-Tuning**: On CPU-only machines, open `training/train_colab_unsloth.ipynb` in Google Colab (free T4 GPU), upload `training/dataset_all.jsonl`, export the `Q4_K_M` `.gguf`, and register it in Ollama with `ollama create master-tutor -f training/Modelfile`.
 
-Built by **Roshan Kumar Sah** (`@Roshan8005`) — Radiologist & Independent Open-Source Builder in Bengaluru, India.  
-Portfolio: [https://roshan8005.github.io](https://roshan8005.github.io) · GitHub: [https://github.com/Roshan8005](https://github.com/Roshan8005)
+---
 
-Licensed under the [MIT License](LICENSE).
+## Verification
+```powershell
+python -m pytest backend/tests/test_backend.py -v
+npm run lint
+npm test
+npm run build
+```
+
+## License
+MIT License — see [LICENSE](LICENSE).

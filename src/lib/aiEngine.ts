@@ -76,6 +76,14 @@ export function buildSystemPrompt(
         'Before giving your final answer, explicitly check your assumptions, note any edge cases, counterarguments, or uncertainty, and then provide a clear, well-grounded conclusion.',
       ].join(' ')
     );
+  } else if (mode === 'chitta') {
+    parts.push(
+      [
+        'Reasoning Mode — Chitta-Store (Curriculum & Memory Synthesis):',
+        'Ground your response in the user’s saved Chitta-Store memories and Master Syllabus progress.',
+        'Connect concepts to prior learned stages and end with a concise mastery check.',
+      ].join(' ')
+    );
   }
 
   const activeMemories = memories.filter((m) => m.enabled && m.content.trim());

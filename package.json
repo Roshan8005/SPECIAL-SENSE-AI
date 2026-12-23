@@ -1,7 +1,7 @@
 {
   "name": "special-sense-ai",
   "private": true,
-  "version": "1.1.0",
+  "version": "2.0.0",
   "author": "Roshan Kumar Sah <roshan@users.noreply.github.com>",
   "type": "module",
   "main": "electron/main.cjs",
@@ -27,6 +27,7 @@
     "express": "^4.21.2",
     "firebase": "^13.5.1",
     "lucide-react": "^0.546.0",
+    "mermaid": "^13.0.0",
     "motion": "^12.23.24",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

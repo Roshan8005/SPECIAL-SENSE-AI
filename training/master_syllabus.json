@@ -1,0 +1,2385 @@
+{
+  "name": "Special Sense AI — 12-Stage Master Syllabus",
+  "version": "2.0.0",
+  "total_stages": 12,
+  "total_topics": 207,
+  "fourteen_point_format": [
+    "1. Simple explanation from absolute beginner level.",
+    "2. Complete concepts, terminology and background.",
+    "3. History and reasons the technology or business model developed.",
+    "4. How it works, step by step.",
+    "5. Internal architecture and components.",
+    "6. Clearly labelled diagrams, flowcharts and illustrations.",
+    "7. Types, categories, standards and protocols.",
+    "8. Practical examples from real companies and systems.",
+    "9. Tools, software and technologies used.",
+    "10. Advantages, disadvantages and alternatives.",
+    "11. Security, privacy, risks and common failures.",
+    "12. Practical exercises and guided projects.",
+    "13. Knowledge checks and mastery assessments.",
+    "14. Reliable references and further reading."
+  ],
+  "stages": [
+    {
+      "stage": 1,
+      "title": "Understanding the Global Internet",
+      "topic_count": 15,
+      "topics": [
+        {
+          "id": "1.1",
+          "stage": 1,
+          "index": 1,
+          "title": "History and evolution of the internet",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.1: History and evolution of the internet",
+          "key_concepts": [
+            "History and evolution of the internet",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.2",
+          "stage": 1,
+          "index": 2,
+          "title": "Physical internet infrastructure",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.2: Physical internet infrastructure",
+          "key_concepts": [
+            "Physical internet infrastructure",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.3",
+          "stage": 1,
+          "index": 3,
+          "title": "Submarine fiber-optic cables",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.3: Submarine fiber-optic cables",
+          "key_concepts": [
+            "Submarine fiber-optic cables",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.4",
+          "stage": 1,
+          "index": 4,
+          "title": "Satellite internet and wireless connectivity",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.4: Satellite internet and wireless connectivity",
+          "key_concepts": [
+            "Satellite internet and wireless connectivity",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.5",
+          "stage": 1,
+          "index": 5,
+          "title": "Internet service providers (ISPs) and telecom operators",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.5: Internet service providers (ISPs) and telecom operators",
+          "key_concepts": [
+            "Internet service providers (ISPs) and telecom operators",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.6",
+          "stage": 1,
+          "index": 6,
+          "title": "Routers, switches, gateways and network devices",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.6: Routers, switches, gateways and network devices",
+          "key_concepts": [
+            "Routers, switches, gateways and network devices",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.7",
+          "stage": 1,
+          "index": 7,
+          "title": "IPv4 and IPv6 addressing",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.7: IPv4 and IPv6 addressing",
+          "key_concepts": [
+            "IPv4 and IPv6 addressing",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.8",
+          "stage": 1,
+          "index": 8,
+          "title": "Public IP, private IP, NAT and subnetting",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.8: Public IP, private IP, NAT and subnetting",
+          "key_concepts": [
+            "Public IP, private IP, NAT and subnetting",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.9",
+          "stage": 1,
+          "index": 9,
+          "title": "DNS, domain names and domain registrars",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.9: DNS, domain names and domain registrars",
+          "key_concepts": [
+            "DNS, domain names and domain registrars",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.10",
+          "stage": 1,
+          "index": 10,
+          "title": "HTTP, HTTPS, TLS and SSL",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.10: HTTP, HTTPS, TLS and SSL",
+          "key_concepts": [
+            "HTTP, HTTPS, TLS and SSL",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.11",
+          "stage": 1,
+          "index": 11,
+          "title": "Packets, ports, TCP, UDP and routing",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.11: Packets, ports, TCP, UDP and routing",
+          "key_concepts": [
+            "Packets, ports, TCP, UDP and routing",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.12",
+          "stage": 1,
+          "index": 12,
+          "title": "Internet exchange points and autonomous systems",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.12: Internet exchange points and autonomous systems",
+          "key_concepts": [
+            "Internet exchange points and autonomous systems",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.13",
+          "stage": 1,
+          "index": 13,
+          "title": "Web servers, hosting and data centers",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.13: Web servers, hosting and data centers",
+          "key_concepts": [
+            "Web servers, hosting and data centers",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.14",
+          "stage": 1,
+          "index": 14,
+          "title": "Content delivery networks (CDNs)",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.14: Content delivery networks (CDNs)",
+          "key_concepts": [
+            "Content delivery networks (CDNs)",
+            "Understanding the Global Internet"
+          ]
+        },
+        {
+          "id": "1.15",
+          "stage": 1,
+          "index": 15,
+          "title": "Cloud infrastructure and internet governance",
+          "summary": "Stage 1 — Understanding the Global Internet | Topic 1.15: Cloud infrastructure and internet governance",
+          "key_concepts": [
+            "Cloud infrastructure and internet governance",
+            "Understanding the Global Internet"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 2,
+      "title": "Understanding the Digital Technology Stack",
+      "topic_count": 19,
+      "topics": [
+        {
+          "id": "2.1",
+          "stage": 2,
+          "index": 1,
+          "title": "Programming fundamentals and computational thinking",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.1: Programming fundamentals and computational thinking",
+          "key_concepts": [
+            "Programming fundamentals and computational thinking",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.2",
+          "stage": 2,
+          "index": 2,
+          "title": "Programming languages: Python, JavaScript, TypeScript, Go and others",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.2: Programming languages: Python, JavaScript, TypeScript, Go and others",
+          "key_concepts": [
+            "Programming languages: Python, JavaScript, TypeScript, Go and others",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.3",
+          "stage": 2,
+          "index": 3,
+          "title": "HTML, CSS and modern frontend development",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.3: HTML, CSS and modern frontend development",
+          "key_concepts": [
+            "HTML, CSS and modern frontend development",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.4",
+          "stage": 2,
+          "index": 4,
+          "title": "React, Next.js and other frontend frameworks",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.4: React, Next.js and other frontend frameworks",
+          "key_concepts": [
+            "React, Next.js and other frontend frameworks",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.5",
+          "stage": 2,
+          "index": 5,
+          "title": "Backend development and server-side programming",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.5: Backend development and server-side programming",
+          "key_concepts": [
+            "Backend development and server-side programming",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.6",
+          "stage": 2,
+          "index": 6,
+          "title": "Backend frameworks and application architecture",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.6: Backend frameworks and application architecture",
+          "key_concepts": [
+            "Backend frameworks and application architecture",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.7",
+          "stage": 2,
+          "index": 7,
+          "title": "Full-stack application development",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.7: Full-stack application development",
+          "key_concepts": [
+            "Full-stack application development",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.8",
+          "stage": 2,
+          "index": 8,
+          "title": "SQL and relational databases",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.8: SQL and relational databases",
+          "key_concepts": [
+            "SQL and relational databases",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.9",
+          "stage": 2,
+          "index": 9,
+          "title": "PostgreSQL, MySQL and SQLite",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.9: PostgreSQL, MySQL and SQLite",
+          "key_concepts": [
+            "PostgreSQL, MySQL and SQLite",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.10",
+          "stage": 2,
+          "index": 10,
+          "title": "NoSQL databases and Redis",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.10: NoSQL databases and Redis",
+          "key_concepts": [
+            "NoSQL databases and Redis",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.11",
+          "stage": 2,
+          "index": 11,
+          "title": "Database design, indexing and optimization",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.11: Database design, indexing and optimization",
+          "key_concepts": [
+            "Database design, indexing and optimization",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.12",
+          "stage": 2,
+          "index": 12,
+          "title": "APIs, REST, GraphQL and webhooks",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.12: APIs, REST, GraphQL and webhooks",
+          "key_concepts": [
+            "APIs, REST, GraphQL and webhooks",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.13",
+          "stage": 2,
+          "index": 13,
+          "title": "Authentication, authorization and identity management",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.13: Authentication, authorization and identity management",
+          "key_concepts": [
+            "Authentication, authorization and identity management",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.14",
+          "stage": 2,
+          "index": 14,
+          "title": "Mobile application development: Android and iOS",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.14: Mobile application development: Android and iOS",
+          "key_concepts": [
+            "Mobile application development: Android and iOS",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.15",
+          "stage": 2,
+          "index": 15,
+          "title": "Cross-platform development: Flutter and React Native",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.15: Cross-platform development: Flutter and React Native",
+          "key_concepts": [
+            "Cross-platform development: Flutter and React Native",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.16",
+          "stage": 2,
+          "index": 16,
+          "title": "Linux, Windows, macOS and operating-system fundamentals",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.16: Linux, Windows, macOS and operating-system fundamentals",
+          "key_concepts": [
+            "Linux, Windows, macOS and operating-system fundamentals",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.17",
+          "stage": 2,
+          "index": 17,
+          "title": "Git, GitHub, version control and collaboration",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.17: Git, GitHub, version control and collaboration",
+          "key_concepts": [
+            "Git, GitHub, version control and collaboration",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.18",
+          "stage": 2,
+          "index": 18,
+          "title": "Software architecture, monoliths and microservices",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.18: Software architecture, monoliths and microservices",
+          "key_concepts": [
+            "Software architecture, monoliths and microservices",
+            "Understanding the Digital Technology Stack"
+          ]
+        },
+        {
+          "id": "2.19",
+          "stage": 2,
+          "index": 19,
+          "title": "Testing, cybersecurity, deployment and maintenance",
+          "summary": "Stage 2 — Understanding the Digital Technology Stack | Topic 2.19: Testing, cybersecurity, deployment and maintenance",
+          "key_concepts": [
+            "Testing, cybersecurity, deployment and maintenance",
+            "Understanding the Digital Technology Stack"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 3,
+      "title": "Artificial Intelligence and Automation",
+      "topic_count": 20,
+      "topics": [
+        {
+          "id": "3.1",
+          "stage": 3,
+          "index": 1,
+          "title": "Artificial intelligence fundamentals",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.1: Artificial intelligence fundamentals",
+          "key_concepts": [
+            "Artificial intelligence fundamentals",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.2",
+          "stage": 3,
+          "index": 2,
+          "title": "Machine learning",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.2: Machine learning",
+          "key_concepts": [
+            "Machine learning",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.3",
+          "stage": 3,
+          "index": 3,
+          "title": "Supervised, unsupervised and reinforcement learning",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.3: Supervised, unsupervised and reinforcement learning",
+          "key_concepts": [
+            "Supervised, unsupervised and reinforcement learning",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.4",
+          "stage": 3,
+          "index": 4,
+          "title": "Deep learning and neural networks",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.4: Deep learning and neural networks",
+          "key_concepts": [
+            "Deep learning and neural networks",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.5",
+          "stage": 3,
+          "index": 5,
+          "title": "Natural language processing",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.5: Natural language processing",
+          "key_concepts": [
+            "Natural language processing",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.6",
+          "stage": 3,
+          "index": 6,
+          "title": "Large language models (LLMs)",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.6: Large language models (LLMs)",
+          "key_concepts": [
+            "Large language models (LLMs)",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.7",
+          "stage": 3,
+          "index": 7,
+          "title": "Generative AI: text, image, audio and video",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.7: Generative AI: text, image, audio and video",
+          "key_concepts": [
+            "Generative AI: text, image, audio and video",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.8",
+          "stage": 3,
+          "index": 8,
+          "title": "Model training, inference and fine-tuning",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.8: Model training, inference and fine-tuning",
+          "key_concepts": [
+            "Model training, inference and fine-tuning",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.9",
+          "stage": 3,
+          "index": 9,
+          "title": "Hosted AI APIs versus open-weight models",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.9: Hosted AI APIs versus open-weight models",
+          "key_concepts": [
+            "Hosted AI APIs versus open-weight models",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.10",
+          "stage": 3,
+          "index": 10,
+          "title": "Prompt engineering and context engineering",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.10: Prompt engineering and context engineering",
+          "key_concepts": [
+            "Prompt engineering and context engineering",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.11",
+          "stage": 3,
+          "index": 11,
+          "title": "Embeddings and vector databases",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.11: Embeddings and vector databases",
+          "key_concepts": [
+            "Embeddings and vector databases",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.12",
+          "stage": 3,
+          "index": 12,
+          "title": "Retrieval-Augmented Generation (RAG)",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.12: Retrieval-Augmented Generation (RAG)",
+          "key_concepts": [
+            "Retrieval-Augmented Generation (RAG)",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.13",
+          "stage": 3,
+          "index": 13,
+          "title": "AI agents and multi-agent systems",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.13: AI agents and multi-agent systems",
+          "key_concepts": [
+            "AI agents and multi-agent systems",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.14",
+          "stage": 3,
+          "index": 14,
+          "title": "Tool calling and external integrations",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.14: Tool calling and external integrations",
+          "key_concepts": [
+            "Tool calling and external integrations",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.15",
+          "stage": 3,
+          "index": 15,
+          "title": "Workflow automation and orchestration",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.15: Workflow automation and orchestration",
+          "key_concepts": [
+            "Workflow automation and orchestration",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.16",
+          "stage": 3,
+          "index": 16,
+          "title": "AI application development",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.16: AI application development",
+          "key_concepts": [
+            "AI application development",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.17",
+          "stage": 3,
+          "index": 17,
+          "title": "Model deployment, hosting and scaling",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.17: Model deployment, hosting and scaling",
+          "key_concepts": [
+            "Model deployment, hosting and scaling",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.18",
+          "stage": 3,
+          "index": 18,
+          "title": "AI evaluation, testing and monitoring",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.18: AI evaluation, testing and monitoring",
+          "key_concepts": [
+            "AI evaluation, testing and monitoring",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.19",
+          "stage": 3,
+          "index": 19,
+          "title": "AI security, privacy and responsible use",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.19: AI security, privacy and responsible use",
+          "key_concepts": [
+            "AI security, privacy and responsible use",
+            "Artificial Intelligence and Automation"
+          ]
+        },
+        {
+          "id": "3.20",
+          "stage": 3,
+          "index": 20,
+          "title": "AI product development and monetization",
+          "summary": "Stage 3 — Artificial Intelligence and Automation | Topic 3.20: AI product development and monetization",
+          "key_concepts": [
+            "AI product development and monetization",
+            "Artificial Intelligence and Automation"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 4,
+      "title": "Blockchain and Web3",
+      "topic_count": 18,
+      "topics": [
+        {
+          "id": "4.1",
+          "stage": 4,
+          "index": 1,
+          "title": "Blockchain fundamentals",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.1: Blockchain fundamentals",
+          "key_concepts": [
+            "Blockchain fundamentals",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.2",
+          "stage": 4,
+          "index": 2,
+          "title": "Distributed ledgers and consensus",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.2: Distributed ledgers and consensus",
+          "key_concepts": [
+            "Distributed ledgers and consensus",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.3",
+          "stage": 4,
+          "index": 3,
+          "title": "Cryptography and digital signatures",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.3: Cryptography and digital signatures",
+          "key_concepts": [
+            "Cryptography and digital signatures",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.4",
+          "stage": 4,
+          "index": 4,
+          "title": "Bitcoin and digital scarcity",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.4: Bitcoin and digital scarcity",
+          "key_concepts": [
+            "Bitcoin and digital scarcity",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.5",
+          "stage": 4,
+          "index": 5,
+          "title": "Proof of Work and Proof of Stake",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.5: Proof of Work and Proof of Stake",
+          "key_concepts": [
+            "Proof of Work and Proof of Stake",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.6",
+          "stage": 4,
+          "index": 6,
+          "title": "Ethereum and blockchain ecosystems",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.6: Ethereum and blockchain ecosystems",
+          "key_concepts": [
+            "Ethereum and blockchain ecosystems",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.7",
+          "stage": 4,
+          "index": 7,
+          "title": "Smart contracts",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.7: Smart contracts",
+          "key_concepts": [
+            "Smart contracts",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.8",
+          "stage": 4,
+          "index": 8,
+          "title": "Solidity and smart contract development",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.8: Solidity and smart contract development",
+          "key_concepts": [
+            "Solidity and smart contract development",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.9",
+          "stage": 4,
+          "index": 9,
+          "title": "Layer 1 blockchains",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.9: Layer 1 blockchains",
+          "key_concepts": [
+            "Layer 1 blockchains",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.10",
+          "stage": 4,
+          "index": 10,
+          "title": "Layer 2 networks and rollups",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.10: Layer 2 networks and rollups",
+          "key_concepts": [
+            "Layer 2 networks and rollups",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.11",
+          "stage": 4,
+          "index": 11,
+          "title": "Wallets, private keys and custody",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.11: Wallets, private keys and custody",
+          "key_concepts": [
+            "Wallets, private keys and custody",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.12",
+          "stage": 4,
+          "index": 12,
+          "title": "Tokens and token standards",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.12: Tokens and token standards",
+          "key_concepts": [
+            "Tokens and token standards",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.13",
+          "stage": 4,
+          "index": 13,
+          "title": "Stablecoins and digital payments",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.13: Stablecoins and digital payments",
+          "key_concepts": [
+            "Stablecoins and digital payments",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.14",
+          "stage": 4,
+          "index": 14,
+          "title": "Decentralized applications (dApps)",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.14: Decentralized applications (dApps)",
+          "key_concepts": [
+            "Decentralized applications (dApps)",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.15",
+          "stage": 4,
+          "index": 15,
+          "title": "Decentralized finance (DeFi)",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.15: Decentralized finance (DeFi)",
+          "key_concepts": [
+            "Decentralized finance (DeFi)",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.16",
+          "stage": 4,
+          "index": 16,
+          "title": "NFTs and digital ownership",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.16: NFTs and digital ownership",
+          "key_concepts": [
+            "NFTs and digital ownership",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.17",
+          "stage": 4,
+          "index": 17,
+          "title": "Tokenization and real-world assets",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.17: Tokenization and real-world assets",
+          "key_concepts": [
+            "Tokenization and real-world assets",
+            "Blockchain and Web3"
+          ]
+        },
+        {
+          "id": "4.18",
+          "stage": 4,
+          "index": 18,
+          "title": "Decentralized identity and Web3 infrastructure",
+          "summary": "Stage 4 — Blockchain and Web3 | Topic 4.18: Decentralized identity and Web3 infrastructure",
+          "key_concepts": [
+            "Decentralized identity and Web3 infrastructure",
+            "Blockchain and Web3"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 5,
+      "title": "Digital Business Models and Monetization",
+      "topic_count": 20,
+      "topics": [
+        {
+          "id": "5.1",
+          "stage": 5,
+          "index": 1,
+          "title": "Digital business fundamentals",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.1: Digital business fundamentals",
+          "key_concepts": [
+            "Digital business fundamentals",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.2",
+          "stage": 5,
+          "index": 2,
+          "title": "Software as a Service (SaaS)",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.2: Software as a Service (SaaS)",
+          "key_concepts": [
+            "Software as a Service (SaaS)",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.3",
+          "stage": 5,
+          "index": 3,
+          "title": "Subscription business models",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.3: Subscription business models",
+          "key_concepts": [
+            "Subscription business models",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.4",
+          "stage": 5,
+          "index": 4,
+          "title": "Licensing and software ownership",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.4: Licensing and software ownership",
+          "key_concepts": [
+            "Licensing and software ownership",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.5",
+          "stage": 5,
+          "index": 5,
+          "title": "E-commerce and online retail",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.5: E-commerce and online retail",
+          "key_concepts": [
+            "E-commerce and online retail",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.6",
+          "stage": 5,
+          "index": 6,
+          "title": "Digital marketplaces",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.6: Digital marketplaces",
+          "key_concepts": [
+            "Digital marketplaces",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.7",
+          "stage": 5,
+          "index": 7,
+          "title": "API and infrastructure monetization",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.7: API and infrastructure monetization",
+          "key_concepts": [
+            "API and infrastructure monetization",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.8",
+          "stage": 5,
+          "index": 8,
+          "title": "Advertising and affiliate revenue",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.8: Advertising and affiliate revenue",
+          "key_concepts": [
+            "Advertising and affiliate revenue",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.9",
+          "stage": 5,
+          "index": 9,
+          "title": "Media and content monetization",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.9: Media and content monetization",
+          "key_concepts": [
+            "Media and content monetization",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.10",
+          "stage": 5,
+          "index": 10,
+          "title": "Online education and digital products",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.10: Online education and digital products",
+          "key_concepts": [
+            "Online education and digital products",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.11",
+          "stage": 5,
+          "index": 11,
+          "title": "Consulting and software agencies",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.11: Consulting and software agencies",
+          "key_concepts": [
+            "Consulting and software agencies",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.12",
+          "stage": 5,
+          "index": 12,
+          "title": "Transaction fees and commissions",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.12: Transaction fees and commissions",
+          "key_concepts": [
+            "Transaction fees and commissions",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.13",
+          "stage": 5,
+          "index": 13,
+          "title": "Freemium and usage-based pricing",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.13: Freemium and usage-based pricing",
+          "key_concepts": [
+            "Freemium and usage-based pricing",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.14",
+          "stage": 5,
+          "index": 14,
+          "title": "Customer acquisition cost (CAC)",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.14: Customer acquisition cost (CAC)",
+          "key_concepts": [
+            "Customer acquisition cost (CAC)",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.15",
+          "stage": 5,
+          "index": 15,
+          "title": "Customer lifetime value (LTV)",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.15: Customer lifetime value (LTV)",
+          "key_concepts": [
+            "Customer lifetime value (LTV)",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.16",
+          "stage": 5,
+          "index": 16,
+          "title": "Churn, retention and recurring revenue",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.16: Churn, retention and recurring revenue",
+          "key_concepts": [
+            "Churn, retention and recurring revenue",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.17",
+          "stage": 5,
+          "index": 17,
+          "title": "Gross margin and unit economics",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.17: Gross margin and unit economics",
+          "key_concepts": [
+            "Gross margin and unit economics",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.18",
+          "stage": 5,
+          "index": 18,
+          "title": "Cash flow, budgeting and profitability",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.18: Cash flow, budgeting and profitability",
+          "key_concepts": [
+            "Cash flow, budgeting and profitability",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.19",
+          "stage": 5,
+          "index": 19,
+          "title": "Sales, marketing and customer acquisition",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.19: Sales, marketing and customer acquisition",
+          "key_concepts": [
+            "Sales, marketing and customer acquisition",
+            "Digital Business Models and Monetization"
+          ]
+        },
+        {
+          "id": "5.20",
+          "stage": 5,
+          "index": 20,
+          "title": "Business strategy and competitive positioning",
+          "summary": "Stage 5 — Digital Business Models and Monetization | Topic 5.20: Business strategy and competitive positioning",
+          "key_concepts": [
+            "Business strategy and competitive positioning",
+            "Digital Business Models and Monetization"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 6,
+      "title": "Building Our First Digital Products and Businesses",
+      "topic_count": 20,
+      "topics": [
+        {
+          "id": "6.1",
+          "stage": 6,
+          "index": 1,
+          "title": "Identifying real customer problems",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.1: Identifying real customer problems",
+          "key_concepts": [
+            "Identifying real customer problems",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.2",
+          "stage": 6,
+          "index": 2,
+          "title": "Market research and competitor analysis",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.2: Market research and competitor analysis",
+          "key_concepts": [
+            "Market research and competitor analysis",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.3",
+          "stage": 6,
+          "index": 3,
+          "title": "Customer interviews and validation",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.3: Customer interviews and validation",
+          "key_concepts": [
+            "Customer interviews and validation",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.4",
+          "stage": 6,
+          "index": 4,
+          "title": "Finding product-market fit",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.4: Finding product-market fit",
+          "key_concepts": [
+            "Finding product-market fit",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.5",
+          "stage": 6,
+          "index": 5,
+          "title": "Business plans and product strategy",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.5: Business plans and product strategy",
+          "key_concepts": [
+            "Business plans and product strategy",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.6",
+          "stage": 6,
+          "index": 6,
+          "title": "Product requirements and specifications",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.6: Product requirements and specifications",
+          "key_concepts": [
+            "Product requirements and specifications",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.7",
+          "stage": 6,
+          "index": 7,
+          "title": "User experience and interface design",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.7: User experience and interface design",
+          "key_concepts": [
+            "User experience and interface design",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.8",
+          "stage": 6,
+          "index": 8,
+          "title": "Wireframing and prototyping",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.8: Wireframing and prototyping",
+          "key_concepts": [
+            "Wireframing and prototyping",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.9",
+          "stage": 6,
+          "index": 9,
+          "title": "Minimum Viable Product (MVP)",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.9: Minimum Viable Product (MVP)",
+          "key_concepts": [
+            "Minimum Viable Product (MVP)",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.10",
+          "stage": 6,
+          "index": 10,
+          "title": "Selecting technology and architecture",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.10: Selecting technology and architecture",
+          "key_concepts": [
+            "Selecting technology and architecture",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.11",
+          "stage": 6,
+          "index": 11,
+          "title": "Managed authentication and identity",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.11: Managed authentication and identity",
+          "key_concepts": [
+            "Managed authentication and identity",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.12",
+          "stage": 6,
+          "index": 12,
+          "title": "Payment gateway integration",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.12: Payment gateway integration",
+          "key_concepts": [
+            "Payment gateway integration",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.13",
+          "stage": 6,
+          "index": 13,
+          "title": "Building websites and web applications",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.13: Building websites and web applications",
+          "key_concepts": [
+            "Building websites and web applications",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.14",
+          "stage": 6,
+          "index": 14,
+          "title": "Building SaaS and AI products",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.14: Building SaaS and AI products",
+          "key_concepts": [
+            "Building SaaS and AI products",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.15",
+          "stage": 6,
+          "index": 15,
+          "title": "Testing and quality assurance",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.15: Testing and quality assurance",
+          "key_concepts": [
+            "Testing and quality assurance",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.16",
+          "stage": 6,
+          "index": 16,
+          "title": "Deployment and product launch",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.16: Deployment and product launch",
+          "key_concepts": [
+            "Deployment and product launch",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.17",
+          "stage": 6,
+          "index": 17,
+          "title": "Sales and acquiring the first customers",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.17: Sales and acquiring the first customers",
+          "key_concepts": [
+            "Sales and acquiring the first customers",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.18",
+          "stage": 6,
+          "index": 18,
+          "title": "Customer onboarding and support",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.18: Customer onboarding and support",
+          "key_concepts": [
+            "Customer onboarding and support",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.19",
+          "stage": 6,
+          "index": 19,
+          "title": "Feedback, retention and product improvement",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.19: Feedback, retention and product improvement",
+          "key_concepts": [
+            "Feedback, retention and product improvement",
+            "Building Our First Digital Products and Businesses"
+          ]
+        },
+        {
+          "id": "6.20",
+          "stage": 6,
+          "index": 20,
+          "title": "Scaling a validated product",
+          "summary": "Stage 6 — Building Our First Digital Products and Businesses | Topic 6.20: Scaling a validated product",
+          "key_concepts": [
+            "Scaling a validated product",
+            "Building Our First Digital Products and Businesses"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 7,
+      "title": "Media, Content and Audience Networks",
+      "topic_count": 16,
+      "topics": [
+        {
+          "id": "7.1",
+          "stage": 7,
+          "index": 1,
+          "title": "Digital media business models",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.1: Digital media business models",
+          "key_concepts": [
+            "Digital media business models",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.2",
+          "stage": 7,
+          "index": 2,
+          "title": "Content strategy and planning",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.2: Content strategy and planning",
+          "key_concepts": [
+            "Content strategy and planning",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.3",
+          "stage": 7,
+          "index": 3,
+          "title": "Website and blog publishing",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.3: Website and blog publishing",
+          "key_concepts": [
+            "Website and blog publishing",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.4",
+          "stage": 7,
+          "index": 4,
+          "title": "Search engine optimization (SEO)",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.4: Search engine optimization (SEO)",
+          "key_concepts": [
+            "Search engine optimization (SEO)",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.5",
+          "stage": 7,
+          "index": 5,
+          "title": "Search engine marketing",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.5: Search engine marketing",
+          "key_concepts": [
+            "Search engine marketing",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.6",
+          "stage": 7,
+          "index": 6,
+          "title": "YouTube and video publishing",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.6: YouTube and video publishing",
+          "key_concepts": [
+            "YouTube and video publishing",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.7",
+          "stage": 7,
+          "index": 7,
+          "title": "Social media platforms and distribution",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.7: Social media platforms and distribution",
+          "key_concepts": [
+            "Social media platforms and distribution",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.8",
+          "stage": 7,
+          "index": 8,
+          "title": "Podcasting and audio publishing",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.8: Podcasting and audio publishing",
+          "key_concepts": [
+            "Podcasting and audio publishing",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.9",
+          "stage": 7,
+          "index": 9,
+          "title": "Newsletter and email marketing",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.9: Newsletter and email marketing",
+          "key_concepts": [
+            "Newsletter and email marketing",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.10",
+          "stage": 7,
+          "index": 10,
+          "title": "Digital magazines and knowledge portals",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.10: Digital magazines and knowledge portals",
+          "key_concepts": [
+            "Digital magazines and knowledge portals",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.11",
+          "stage": 7,
+          "index": 11,
+          "title": "Audience building and community management",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.11: Audience building and community management",
+          "key_concepts": [
+            "Audience building and community management",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.12",
+          "stage": 7,
+          "index": 12,
+          "title": "Brand building and content marketing",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.12: Brand building and content marketing",
+          "key_concepts": [
+            "Brand building and content marketing",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.13",
+          "stage": 7,
+          "index": 13,
+          "title": "Sponsorship and advertising",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.13: Sponsorship and advertising",
+          "key_concepts": [
+            "Sponsorship and advertising",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.14",
+          "stage": 7,
+          "index": 14,
+          "title": "Affiliate marketing",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.14: Affiliate marketing",
+          "key_concepts": [
+            "Affiliate marketing",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.15",
+          "stage": 7,
+          "index": 15,
+          "title": "Membership and paid communities",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.15: Membership and paid communities",
+          "key_concepts": [
+            "Membership and paid communities",
+            "Media, Content and Audience Networks"
+          ]
+        },
+        {
+          "id": "7.16",
+          "stage": 7,
+          "index": 16,
+          "title": "Monetizing audiences through your own products",
+          "summary": "Stage 7 — Media, Content and Audience Networks | Topic 7.16: Monetizing audiences through your own products",
+          "key_concepts": [
+            "Monetizing audiences through your own products",
+            "Media, Content and Audience Networks"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 8,
+      "title": "Marketplaces and Digital Platforms",
+      "topic_count": 15,
+      "topics": [
+        {
+          "id": "8.1",
+          "stage": 8,
+          "index": 1,
+          "title": "Platform business models",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.1: Platform business models",
+          "key_concepts": [
+            "Platform business models",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.2",
+          "stage": 8,
+          "index": 2,
+          "title": "Marketplace architecture",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.2: Marketplace architecture",
+          "key_concepts": [
+            "Marketplace architecture",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.3",
+          "stage": 8,
+          "index": 3,
+          "title": "Buyer and seller ecosystems",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.3: Buyer and seller ecosystems",
+          "key_concepts": [
+            "Buyer and seller ecosystems",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.4",
+          "stage": 8,
+          "index": 4,
+          "title": "Two-sided and multi-sided markets",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.4: Two-sided and multi-sided markets",
+          "key_concepts": [
+            "Two-sided and multi-sided markets",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.5",
+          "stage": 8,
+          "index": 5,
+          "title": "Marketplace cold-start problem",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.5: Marketplace cold-start problem",
+          "key_concepts": [
+            "Marketplace cold-start problem",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.6",
+          "stage": 8,
+          "index": 6,
+          "title": "Supply and demand acquisition",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.6: Supply and demand acquisition",
+          "key_concepts": [
+            "Supply and demand acquisition",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.7",
+          "stage": 8,
+          "index": 7,
+          "title": "Seller onboarding and verification",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.7: Seller onboarding and verification",
+          "key_concepts": [
+            "Seller onboarding and verification",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.8",
+          "stage": 8,
+          "index": 8,
+          "title": "Buyer onboarding and conversion",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.8: Buyer onboarding and conversion",
+          "key_concepts": [
+            "Buyer onboarding and conversion",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.9",
+          "stage": 8,
+          "index": 9,
+          "title": "Search, discovery and matching",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.9: Search, discovery and matching",
+          "key_concepts": [
+            "Search, discovery and matching",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.10",
+          "stage": 8,
+          "index": 10,
+          "title": "Reviews, reputation and trust systems",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.10: Reviews, reputation and trust systems",
+          "key_concepts": [
+            "Reviews, reputation and trust systems",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.11",
+          "stage": 8,
+          "index": 11,
+          "title": "Payments, commissions and escrow",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.11: Payments, commissions and escrow",
+          "key_concepts": [
+            "Payments, commissions and escrow",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.12",
+          "stage": 8,
+          "index": 12,
+          "title": "Dispute resolution and fraud prevention",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.12: Dispute resolution and fraud prevention",
+          "key_concepts": [
+            "Dispute resolution and fraud prevention",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.13",
+          "stage": 8,
+          "index": 13,
+          "title": "Marketplace operations",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.13: Marketplace operations",
+          "key_concepts": [
+            "Marketplace operations",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.14",
+          "stage": 8,
+          "index": 14,
+          "title": "Network effects and platform growth",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.14: Network effects and platform growth",
+          "key_concepts": [
+            "Network effects and platform growth",
+            "Marketplaces and Digital Platforms"
+          ]
+        },
+        {
+          "id": "8.15",
+          "stage": 8,
+          "index": 15,
+          "title": "Marketplace monetization and expansion",
+          "summary": "Stage 8 — Marketplaces and Digital Platforms | Topic 8.15: Marketplace monetization and expansion",
+          "key_concepts": [
+            "Marketplace monetization and expansion",
+            "Marketplaces and Digital Platforms"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 9,
+      "title": "Building Our Own Technology Infrastructure",
+      "topic_count": 18,
+      "topics": [
+        {
+          "id": "9.1",
+          "stage": 9,
+          "index": 1,
+          "title": "Enterprise technology architecture",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.1: Enterprise technology architecture",
+          "key_concepts": [
+            "Enterprise technology architecture",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.2",
+          "stage": 9,
+          "index": 2,
+          "title": "Cloud infrastructure management",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.2: Cloud infrastructure management",
+          "key_concepts": [
+            "Cloud infrastructure management",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.3",
+          "stage": 9,
+          "index": 3,
+          "title": "Centralized identity and Single Sign-On (SSO)",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.3: Centralized identity and Single Sign-On (SSO)",
+          "key_concepts": [
+            "Centralized identity and Single Sign-On (SSO)",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.4",
+          "stage": 9,
+          "index": 4,
+          "title": "Multi-tenant systems",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.4: Multi-tenant systems",
+          "key_concepts": [
+            "Multi-tenant systems",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.5",
+          "stage": 9,
+          "index": 5,
+          "title": "Shared authentication and authorization",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.5: Shared authentication and authorization",
+          "key_concepts": [
+            "Shared authentication and authorization",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.6",
+          "stage": 9,
+          "index": 6,
+          "title": "Central billing and subscription infrastructure",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.6: Central billing and subscription infrastructure",
+          "key_concepts": [
+            "Central billing and subscription infrastructure",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.7",
+          "stage": 9,
+          "index": 7,
+          "title": "Payment integration architecture",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.7: Payment integration architecture",
+          "key_concepts": [
+            "Payment integration architecture",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.8",
+          "stage": 9,
+          "index": 8,
+          "title": "Shared API gateway",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.8: Shared API gateway",
+          "key_concepts": [
+            "Shared API gateway",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.9",
+          "stage": 9,
+          "index": 9,
+          "title": "AI gateway and model routing",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.9: AI gateway and model routing",
+          "key_concepts": [
+            "AI gateway and model routing",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.10",
+          "stage": 9,
+          "index": 10,
+          "title": "Data warehouses and analytics infrastructure",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.10: Data warehouses and analytics infrastructure",
+          "key_concepts": [
+            "Data warehouses and analytics infrastructure",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.11",
+          "stage": 9,
+          "index": 11,
+          "title": "Docker and containerization",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.11: Docker and containerization",
+          "key_concepts": [
+            "Docker and containerization",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.12",
+          "stage": 9,
+          "index": 12,
+          "title": "CI/CD and DevOps",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.12: CI/CD and DevOps",
+          "key_concepts": [
+            "CI/CD and DevOps",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.13",
+          "stage": 9,
+          "index": 13,
+          "title": "Infrastructure as Code",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.13: Infrastructure as Code",
+          "key_concepts": [
+            "Infrastructure as Code",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.14",
+          "stage": 9,
+          "index": 14,
+          "title": "Database replication and backups",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.14: Database replication and backups",
+          "key_concepts": [
+            "Database replication and backups",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.15",
+          "stage": 9,
+          "index": 15,
+          "title": "Disaster recovery and business continuity",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.15: Disaster recovery and business continuity",
+          "key_concepts": [
+            "Disaster recovery and business continuity",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.16",
+          "stage": 9,
+          "index": 16,
+          "title": "Monitoring and observability",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.16: Monitoring and observability",
+          "key_concepts": [
+            "Monitoring and observability",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.17",
+          "stage": 9,
+          "index": 17,
+          "title": "Cloud security and infrastructure protection",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.17: Cloud security and infrastructure protection",
+          "key_concepts": [
+            "Cloud security and infrastructure protection",
+            "Building Our Own Technology Infrastructure"
+          ]
+        },
+        {
+          "id": "9.18",
+          "stage": 9,
+          "index": 18,
+          "title": "FinOps and infrastructure cost optimization",
+          "summary": "Stage 9 — Building Our Own Technology Infrastructure | Topic 9.18: FinOps and infrastructure cost optimization",
+          "key_concepts": [
+            "FinOps and infrastructure cost optimization",
+            "Building Our Own Technology Infrastructure"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 10,
+      "title": "Employment, Education and Entrepreneurship Network",
+      "topic_count": 15,
+      "topics": [
+        {
+          "id": "10.1",
+          "stage": 10,
+          "index": 1,
+          "title": "Online education business models",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.1: Online education business models",
+          "key_concepts": [
+            "Online education business models",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.2",
+          "stage": 10,
+          "index": 2,
+          "title": "Learning management systems (LMS)",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.2: Learning management systems (LMS)",
+          "key_concepts": [
+            "Learning management systems (LMS)",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.3",
+          "stage": 10,
+          "index": 3,
+          "title": "Curriculum and course development",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.3: Curriculum and course development",
+          "key_concepts": [
+            "Curriculum and course development",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.4",
+          "stage": 10,
+          "index": 4,
+          "title": "Practical, project-based education",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.4: Practical, project-based education",
+          "key_concepts": [
+            "Practical, project-based education",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.5",
+          "stage": 10,
+          "index": 5,
+          "title": "Technical training and certification",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.5: Technical training and certification",
+          "key_concepts": [
+            "Technical training and certification",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.6",
+          "stage": 10,
+          "index": 6,
+          "title": "Skills assessment and competency evaluation",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.6: Skills assessment and competency evaluation",
+          "key_concepts": [
+            "Skills assessment and competency evaluation",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.7",
+          "stage": 10,
+          "index": 7,
+          "title": "Freelance marketplaces",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.7: Freelance marketplaces",
+          "key_concepts": [
+            "Freelance marketplaces",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.8",
+          "stage": 10,
+          "index": 8,
+          "title": "Remote job platforms",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.8: Remote job platforms",
+          "key_concepts": [
+            "Remote job platforms",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.9",
+          "stage": 10,
+          "index": 9,
+          "title": "Internship and employment networks",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.9: Internship and employment networks",
+          "key_concepts": [
+            "Internship and employment networks",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.10",
+          "stage": 10,
+          "index": 10,
+          "title": "Recruitment and talent management",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.10: Recruitment and talent management",
+          "key_concepts": [
+            "Recruitment and talent management",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.11",
+          "stage": 10,
+          "index": 11,
+          "title": "Developer and professional communities",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.11: Developer and professional communities",
+          "key_concepts": [
+            "Developer and professional communities",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.12",
+          "stage": 10,
+          "index": 12,
+          "title": "Startup incubation and acceleration",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.12: Startup incubation and acceleration",
+          "key_concepts": [
+            "Startup incubation and acceleration",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.13",
+          "stage": 10,
+          "index": 13,
+          "title": "Mentorship and business partnerships",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.13: Mentorship and business partnerships",
+          "key_concepts": [
+            "Mentorship and business partnerships",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.14",
+          "stage": 10,
+          "index": 14,
+          "title": "Startup funding and equity structures",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.14: Startup funding and equity structures",
+          "key_concepts": [
+            "Startup funding and equity structures",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        },
+        {
+          "id": "10.15",
+          "stage": 10,
+          "index": 15,
+          "title": "Building a talent-to-opportunity ecosystem",
+          "summary": "Stage 10 — Employment, Education and Entrepreneurship Network | Topic 10.15: Building a talent-to-opportunity ecosystem",
+          "key_concepts": [
+            "Building a talent-to-opportunity ecosystem",
+            "Employment, Education and Entrepreneurship Network"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 11,
+      "title": "International Business and Global Expansion",
+      "topic_count": 16,
+      "topics": [
+        {
+          "id": "11.1",
+          "stage": 11,
+          "index": 1,
+          "title": "International business fundamentals",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.1: International business fundamentals",
+          "key_concepts": [
+            "International business fundamentals",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.2",
+          "stage": 11,
+          "index": 2,
+          "title": "Global market research",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.2: Global market research",
+          "key_concepts": [
+            "Global market research",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.3",
+          "stage": 11,
+          "index": 3,
+          "title": "Country and market selection",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.3: Country and market selection",
+          "key_concepts": [
+            "Country and market selection",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.4",
+          "stage": 11,
+          "index": 4,
+          "title": "International business structures",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.4: International business structures",
+          "key_concepts": [
+            "International business structures",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.5",
+          "stage": 11,
+          "index": 5,
+          "title": "Internationalization (i18n)",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.5: Internationalization (i18n)",
+          "key_concepts": [
+            "Internationalization (i18n)",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.6",
+          "stage": 11,
+          "index": 6,
+          "title": "Localization (l10n)",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.6: Localization (l10n)",
+          "key_concepts": [
+            "Localization (l10n)",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.7",
+          "stage": 11,
+          "index": 7,
+          "title": "Multi-currency systems",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.7: Multi-currency systems",
+          "key_concepts": [
+            "Multi-currency systems",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.8",
+          "stage": 11,
+          "index": 8,
+          "title": "International payment gateways",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.8: International payment gateways",
+          "key_concepts": [
+            "International payment gateways",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.9",
+          "stage": 11,
+          "index": 9,
+          "title": "UPI, PIX, SEPA and other local payment rails",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.9: UPI, PIX, SEPA and other local payment rails",
+          "key_concepts": [
+            "UPI, PIX, SEPA and other local payment rails",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.10",
+          "stage": 11,
+          "index": 10,
+          "title": "Foreign exchange and currency risk",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.10: Foreign exchange and currency risk",
+          "key_concepts": [
+            "Foreign exchange and currency risk",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.11",
+          "stage": 11,
+          "index": 11,
+          "title": "Global pricing and purchasing power parity",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.11: Global pricing and purchasing power parity",
+          "key_concepts": [
+            "Global pricing and purchasing power parity",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.12",
+          "stage": 11,
+          "index": 12,
+          "title": "GST, VAT and international taxation",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.12: GST, VAT and international taxation",
+          "key_concepts": [
+            "GST, VAT and international taxation",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.13",
+          "stage": 11,
+          "index": 13,
+          "title": "GDPR, India's DPDP framework and data protection",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.13: GDPR, India's DPDP framework and data protection",
+          "key_concepts": [
+            "GDPR, India's DPDP framework and data protection",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.14",
+          "stage": 11,
+          "index": 14,
+          "title": "Merchant of Record (MoR) and Employer of Record (EOR)",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.14: Merchant of Record (MoR) and Employer of Record (EOR)",
+          "key_concepts": [
+            "Merchant of Record (MoR) and Employer of Record (EOR)",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.15",
+          "stage": 11,
+          "index": 15,
+          "title": "International hiring and remote operations",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.15: International hiring and remote operations",
+          "key_concepts": [
+            "International hiring and remote operations",
+            "International Business and Global Expansion"
+          ]
+        },
+        {
+          "id": "11.16",
+          "stage": 11,
+          "index": 16,
+          "title": "Global customer support and partnerships",
+          "summary": "Stage 11 — International Business and Global Expansion | Topic 11.16: Global customer support and partnerships",
+          "key_concepts": [
+            "Global customer support and partnerships",
+            "International Business and Global Expansion"
+          ]
+        }
+      ]
+    },
+    {
+      "stage": 12,
+      "title": "Integrating the Complete Digital Ecosystem",
+      "topic_count": 15,
+      "topics": [
+        {
+          "id": "12.1",
+          "stage": 12,
+          "index": 1,
+          "title": "Holding company and corporate group structures",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.1: Holding company and corporate group structures",
+          "key_concepts": [
+            "Holding company and corporate group structures",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.2",
+          "stage": 12,
+          "index": 2,
+          "title": "Parent company and subsidiary relationships",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.2: Parent company and subsidiary relationships",
+          "key_concepts": [
+            "Parent company and subsidiary relationships",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.3",
+          "stage": 12,
+          "index": 3,
+          "title": "Intellectual property ownership",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.3: Intellectual property ownership",
+          "key_concepts": [
+            "Intellectual property ownership",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.4",
+          "stage": 12,
+          "index": 4,
+          "title": "Brand and portfolio management",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.4: Brand and portfolio management",
+          "key_concepts": [
+            "Brand and portfolio management",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.5",
+          "stage": 12,
+          "index": 5,
+          "title": "Operating divisions and business leadership",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.5: Operating divisions and business leadership",
+          "key_concepts": [
+            "Operating divisions and business leadership",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.6",
+          "stage": 12,
+          "index": 6,
+          "title": "Profit and loss responsibility for each division",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.6: Profit and loss responsibility for each division",
+          "key_concepts": [
+            "Profit and loss responsibility for each division",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.7",
+          "stage": 12,
+          "index": 7,
+          "title": "Shared technology and infrastructure",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.7: Shared technology and infrastructure",
+          "key_concepts": [
+            "Shared technology and infrastructure",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.8",
+          "stage": 12,
+          "index": 8,
+          "title": "Cross-product customer identity",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.8: Cross-product customer identity",
+          "key_concepts": [
+            "Cross-product customer identity",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.9",
+          "stage": 12,
+          "index": 9,
+          "title": "Shared customer and business networks",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.9: Shared customer and business networks",
+          "key_concepts": [
+            "Shared customer and business networks",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.10",
+          "stage": 12,
+          "index": 10,
+          "title": "Ecosystem distribution and customer flywheels",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.10: Ecosystem distribution and customer flywheels",
+          "key_concepts": [
+            "Ecosystem distribution and customer flywheels",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.11",
+          "stage": 12,
+          "index": 11,
+          "title": "Cross-selling and product integration",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.11: Cross-selling and product integration",
+          "key_concepts": [
+            "Cross-selling and product integration",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.12",
+          "stage": 12,
+          "index": 12,
+          "title": "Capital allocation and reinvestment",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.12: Capital allocation and reinvestment",
+          "key_concepts": [
+            "Capital allocation and reinvestment",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.13",
+          "stage": 12,
+          "index": 13,
+          "title": "Partnerships, acquisitions and joint ventures",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.13: Partnerships, acquisitions and joint ventures",
+          "key_concepts": [
+            "Partnerships, acquisitions and joint ventures",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.14",
+          "stage": 12,
+          "index": 14,
+          "title": "Risk management and corporate governance",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.14: Risk management and corporate governance",
+          "key_concepts": [
+            "Risk management and corporate governance",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        },
+        {
+          "id": "12.15",
+          "stage": 12,
+          "index": 15,
+          "title": "Long-term ecosystem strategy and succession",
+          "summary": "Stage 12 — Integrating the Complete Digital Ecosystem | Topic 12.15: Long-term ecosystem strategy and succession",
+          "key_concepts": [
+            "Long-term ecosystem strategy and succession",
+            "Integrating the Complete Digital Ecosystem"
+          ]
+        }
+      ]
+    }
+  ]
+}

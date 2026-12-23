@@ -6,6 +6,7 @@ import {
   Copy,
   Eye,
   FileText,
+  GraduationCap,
   Mic,
   MicOff,
   PanelLeft,
@@ -35,7 +36,9 @@ import {
   streamChatResponse,
 } from '../lib/aiEngine';
 import { MarkdownRenderer } from './MarkdownRenderer';
+import { MasterSyllabusModal } from './MasterSyllabusModal';
 import { QuickConnectCard } from './QuickConnectCard';
+import { RegistryGovernanceModal } from './RegistryGovernanceModal';
 
 interface ChatWorkspaceProps {
   conversation: Conversation | null;
@@ -69,6 +72,23 @@ const MODES: Array<{
     desc: 'Assumptions, risks & verification check',
     icon: <ShieldCheck size={13} />,
   },
+  {
+    id: 'chitta',
+    label: 'Chitta-Store',
+    desc: 'Master Syllabus & persistent memory synthesis',
+    icon: <Brain size={13} />,
+  },
+];
+
+const DIVISION_OPTIONS = [
+  { id: 'auto', label: 'Auto-Route' },
+  { id: '02_master_syllabus_tutor', label: 'Master Syllabus Tutor' },
+  { id: '03_software_engineering', label: 'Software Engineering' },
+  { id: '04_research_synthesis', label: 'Research' },
+  { id: '05_causal_reasoning', label: 'Causal Reasoning' },
+  { id: '12_finance_paper_trading', label: 'Finance (Paper Mode)' },
+  { id: '13_web3_testnet', label: 'Web3 (Testnet Mode)' },
+  { id: '20_verification_governance', label: 'Verification & Governance' },
 ];
 
 const STARTER_PROMPTS = [
@@ -131,6 +151,36 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
   const [editingMsgId, setEditingMsgId] = useState<string | null>(null);
   const [editingText, setEditingText] = useState('');
   const [isListening, setIsListening] = useState(false);
+  const [syllabusOpen, setSyllabusOpen] = useState(false);
+  const [registryOpen, setRegistryOpen] = useState(false);
+  const [selectedDivision, setSelectedDivision] = useState<string>('auto');
+  const [ollamaHealth, setOllamaHealth] = useState<'online' | 'offline' | 'missing-model' | 'checking'>('checking');
+
+  useEffect(() => {
+    if (settings.provider !== 'ollama') {
+      setOllamaHealth('online');
+      return;
+    }
+    let active = true;
+    const check = async () => {
+      try {
+        const base = settings.ollamaUrl.replace(/\/+$/, '');
+        const res = await fetch(`${base}/api/tags`);
+        if (!res.ok) throw new Error('offline');
+        const data = (await res.json()) as { models?: Array<{ name: string }> };
+        const models = (data.models ?? []).map((m) => m.name);
+        const target = settings.ollamaModel.trim();
+        const found = models.some((m) => m === target || m.startsWith(`${target}:`));
+        if (active) setOllamaHealth(found ? 'online' : 'missing-model');
+      } catch {
+        if (active) setOllamaHealth('offline');
+      }
+    };
+    check();
+    return () => {
+      active = false;
+    };
+  }, [settings.provider, settings.ollamaUrl, settings.ollamaModel]);
 
   const abortRef = useRef<AbortController | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
@@ -168,6 +218,39 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
     turnMode: ReasoningMode
   ) => {
     const assistantId = crypto.randomUUID();
+    const startTs = performance.now();
+    const lastUserPrompt = historyUpToUser[historyUpToUser.length - 1]?.content ?? '';
+    let routeMeta: ChatMessage['routingMeta'] = {
+      division: selectedDivision,
+      model: settings.provider === 'ollama' ? settings.ollamaModel : settings.provider,
+      localOrCloud: settings.provider === 'ollama' ? 'local' : 'cloud',
+      k3State: turnMode === 'buddhi' ? 'Buddhi-Gate' : 'Standard',
+    };
+    try {
+      const rResp = await fetch('http://127.0.0.1:8080/api/router/select', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          prompt: lastUserPrompt,
+          division: selectedDivision,
+          prefer_local: settings.provider === 'ollama',
+          preferred_provider: settings.provider,
+          preferred_model: settings.ollamaModel,
+          has_byok_key: Boolean(settings.openaiApiKey || settings.geminiApiKey),
+        }),
+      });
+      if (rResp.ok) {
+        const rData = await rResp.json();
+        routeMeta = {
+          division: rData.division ?? selectedDivision,
+          model: rData.selected_model?.model_id ?? routeMeta.model,
+          localOrCloud: rData.selected_model?.local_or_cloud ?? routeMeta.localOrCloud,
+          k3State: rData.governance?.risk_level === 'high_approval_required' ? 'APPROVAL_REQUIRED' : 'K3 Verified',
+        };
+      }
+    } catch {
+      // Backend optional; keep local metadata
+    }
     const assistantMsg: ChatMessage = {
       id: assistantId,
       role: 'assistant',
@@ -175,6 +258,7 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
       createdAt: Date.now(),
       mode: turnMode,
       providerLabel,
+      routingMeta: routeMeta,
       isPreview: !configured || settings.provider === 'preview',
     };
 
@@ -199,11 +283,20 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         signal: controller.signal,
         onToken: (chunk) => {
           accumulated += chunk;
+          const elapsed = Math.round(performance.now() - startTs);
           currentConv = {
             ...currentConv,
             updatedAt: Date.now(),
             messages: currentConv.messages.map((m) =>
-              m.id === assistantId ? { ...m, content: accumulated } : m
+              m.id === assistantId
+                ? {
+                    ...m,
+                    content: accumulated,
+                    routingMeta: m.routingMeta
+                      ? { ...m.routingMeta, latencyMs: elapsed }
+                      : undefined,
+                  }
+                : m
             ),
           };
           onUpdateConversation(currentConv);
@@ -401,6 +494,36 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         <div className="flex items-center gap-1.5 shrink-0">
           <button
             type="button"
+            onClick={() => setSyllabusOpen(true)}
+            aria-label="Open Master Syllabus"
+            title="12-Stage Master Syllabus Quick Menu"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap shrink-0 transition-colors ${
+              isDark
+                ? 'border-indigo-500/40 bg-indigo-500/10 text-indigo-300 hover:bg-indigo-500/20'
+                : 'border-indigo-300 bg-indigo-50 text-indigo-700 hover:bg-indigo-100'
+            }`}
+          >
+            <GraduationCap size={14} />
+            <span className="hidden lg:inline">Syllabus</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRegistryOpen(true)}
+            aria-label="Open Model Registry and Governance"
+            title="20-Division Model Registry & Governance"
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs border whitespace-nowrap shrink-0 transition-colors ${
+              isDark
+                ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-300 hover:bg-emerald-500/20'
+                : 'border-emerald-300 bg-emerald-50 text-emerald-700 hover:bg-emerald-100'
+            }`}
+          >
+            <ShieldCheck size={14} />
+            <span className="hidden lg:inline">Governance</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onOpenMemories}
             aria-label={`Open Chitta-Store Memory (${activeMemoryCount} active)`}
             title="Chitta-Store Persistent Memory"
@@ -456,6 +579,44 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
           </button>
         ))}
       </div>
+
+      {/* Graceful Ollama Status Banner */}
+      {settings.provider === 'ollama' && ollamaHealth !== 'online' && ollamaHealth !== 'checking' && (
+        <div
+          className={`px-4 py-2 border-b text-xs flex flex-wrap items-center justify-between gap-2 ${
+            isDark
+              ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+              : 'bg-amber-50 border-amber-200 text-amber-900'
+          }`}
+        >
+          <div className="flex items-center gap-2">
+            <AlertTriangle size={14} className="shrink-0 text-amber-400" />
+            <span>
+              {ollamaHealth === 'offline'
+                ? `Ollama is offline at ${settings.ollamaUrl}. Start it with CORS enabled:`
+                : `Model "${settings.ollamaModel}" not found in Ollama. Run:`}
+            </span>
+            <code className="px-2 py-0.5 rounded bg-black/25 font-mono text-[11px]">
+              {ollamaHealth === 'offline'
+                ? 'set OLLAMA_ORIGINS=* && ollama serve'
+                : `ollama create ${settings.ollamaModel} -f training/Modelfile`}
+            </code>
+          </div>
+          <button
+            type="button"
+            onClick={() =>
+              navigator.clipboard.writeText(
+                ollamaHealth === 'offline'
+                  ? 'set OLLAMA_ORIGINS=* && ollama serve'
+                  : `ollama create ${settings.ollamaModel} -f training/Modelfile`
+              )
+            }
+            className="px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 font-medium"
+          >
+            Copy Command
+          </button>
+        </div>
+      )}
 
       {/* Message Stream */}
       <div className="flex-1 overflow-y-auto px-3 sm:px-6 py-4 sm:py-6">
@@ -551,6 +712,12 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
                           msg.providerLabel && (
                             <span className="opacity-55">{msg.providerLabel}</span>
                           )
+                        )}
+                        {msg.routingMeta && (
+                          <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 font-mono text-[10px]">
+                            {msg.routingMeta.division} · {msg.routingMeta.localOrCloud} · {msg.routingMeta.k3State ?? 'K3'}
+                            {msg.routingMeta.latencyMs ? ` · ${msg.routingMeta.latencyMs}ms` : ''}
+                          </span>
                         )}
                       </div>
                     )}
@@ -672,6 +839,25 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
         }`}
       >
         <div className="max-w-3xl mx-auto">
+          <div className="flex flex-wrap items-center gap-1.5 mb-2">
+            <span className="text-[11px] opacity-60 mr-1">Division:</span>
+            <select
+              aria-label="Select Intelligence Division"
+              value={selectedDivision}
+              onChange={(e) => setSelectedDivision(e.target.value)}
+              className={`px-2.5 py-1 rounded-full text-xs border outline-none ${
+                isDark
+                  ? 'bg-slate-900 border-slate-700 text-slate-200'
+                  : 'bg-slate-100 border-slate-300 text-slate-800'
+              }`}
+            >
+              {DIVISION_OPTIONS.map((d) => (
+                <option key={d.id} value={d.id}>
+                  {d.label}
+                </option>
+              ))}
+            </select>
+          </div>
           {attachments.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-2">
               {attachments.map((att) => (
@@ -807,6 +993,22 @@ export const ChatWorkspace: React.FC<ChatWorkspaceProps> = ({
           </div>
         </div>
       </div>
+
+      <MasterSyllabusModal
+        isOpen={syllabusOpen}
+        onClose={() => setSyllabusOpen(false)}
+        onRunPrompt={(prompt, targetMode) => {
+          setMode(targetMode);
+          handleSend(prompt);
+        }}
+        theme={theme}
+      />
+
+      <RegistryGovernanceModal
+        isOpen={registryOpen}
+        onClose={() => setRegistryOpen(false)}
+        theme={theme}
+      />
     </div>
   );
 };
